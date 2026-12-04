@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Sweet Heart</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
+<style>
+/* Layout: one left-aligned column. Before the 14th: huge day count, h/m/s, one dot per day, then a photo or video that unlocks each day. On the 14th: balloons, cake, the last photo, wishes, every surprise together. */
+:root {
+  --bg: #fbeef0;
+  --fg: #3a1220;
+  --muted: #86505f;
+  --accent: #c2185b;
+  --gold: #d99a00;
+  --line: #efcdd5;
+  --dot: #e2b3c0;
+  --paper: #ffffff;
+  --blush: #f7c6d4;
+  --overlay: #1a0911;
+  --overlay-fg: #fbe8ee;
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f0c15; --fg: #fbe8ee; --muted: #c99cac; --accent: #ff7aa8; --gold: #ffcf5a;
+    --line: #4a2236; --dot: #5d2d44; --paper: #3a1830; --blush: #8a3a5c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1f0c15; --fg: #fbe8ee; --muted: #c99cac; --accent: #ff7aa8; --gold: #ffcf5a;
+  --line: #4a2236; --dot: #5d2d44; --paper: #3a1830; --blush: #8a3a5c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.5;
+  padding-block: 2.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+main { width: 100%; max-width: 32rem; margin: 0 auto; min-width: 0; position: relative; z-index: 2; }
+button { font: inherit; color: inherit; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.eyebrow {
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 0.75rem;
+}
+h1 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2rem, 9vw, 2.75rem); line-height: 1.08; letter-spacing: -0.01em;
+  margin: 0 0 2rem; text-wrap: balance;
+}
+h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+h2.section-title {
+  font-family: var(--display); font-weight: 700; font-size: 1.625rem; line-height: 1.15;
+  letter-spacing: -0.01em; margin: 0 0 0.5rem; text-wrap: balance;
+}
+
+/* Countdown */
+.days {
+  display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap;
+  border-top: 1px solid var(--line); padding-top: 1.25rem;
+}
+.days-num {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(6rem, 34vw, 9.5rem); line-height: 0.9; letter-spacing: -0.04em;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.days-label { font-size: 1.125rem; font-weight: 500; color: var(--muted); }
+
+.clock {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  margin: 1.75rem 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.clock div { padding: 1rem 0; min-width: 0; display: flex; flex-direction: column; }
+.clock div + div { padding-left: 1rem; border-left: 1px solid var(--line); }
+.clock dt {
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600; order: 2;
+}
+.clock dd {
+  margin: 0 0 0.125rem; font-family: var(--display); font-weight: 500;
+  font-size: clamp(1.75rem, 8vw, 2.5rem); line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+
+.dots-wrap { margin-top: 1.75rem; }
+.dots-wrap p { margin: 0 0 0.75rem; font-size: 0.875rem; color: var(--muted); }
+.dots { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.dots span { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--dot); }
+.dots span:last-child { background: var(--accent); transform: scale(1.35); }
+
+.note {
+  margin: 2.25rem 0 0; font-family: var(--display); font-style: italic; font-weight: 500;
+  font-size: 1.25rem; line-height: 1.4; max-width: 24rem; text-wrap: pretty;
+}
+
+/* Daily surprises */
+.surprises { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.75rem; }
+.sub { margin: 0 0 1.25rem; color: var(--muted); }
+.featured {
+  display: block; width: 100%; padding: 0.5rem 0.5rem 0.75rem; margin: 0 0 1rem;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 0.25rem;
+  text-align: left; cursor: pointer;
+}
+.featured .frame { display: block; position: relative; }
+.featured img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.featured .cap { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 0.625rem; font-size: 0.875rem; color: var(--muted); }
+.featured .cap strong { color: var(--accent); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.play-big { position: absolute; inset: 0; margin: auto; width: 4rem; height: 4rem; }
+.play-big svg, .play svg { display: block; width: 100%; height: 100%; }
+.featured .msg-title {
+  display: block; margin-top: 0.875rem; font-family: var(--display); font-weight: 700;
+  font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.01em; color: var(--fg); text-wrap: balance;
+}
+.featured .msg { display: block; margin-top: 0.375rem; color: var(--fg); line-height: 1.5; text-wrap: pretty; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.tile {
+  position: relative; aspect-ratio: 4 / 5; padding: 0; overflow: hidden;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 0.25rem;
+}
+button.tile { cursor: pointer; }
+.tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile-date {
+  position: absolute; left: 0.375rem; bottom: 0.375rem; padding: 0.125rem 0.375rem;
+  background: var(--bg); color: var(--fg); border-radius: 0.125rem;
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.tile .play { position: absolute; top: 0.375rem; right: 0.375rem; width: 1.5rem; height: 1.5rem; }
+.tile.locked { display: grid; place-items: center; border-style: dashed; color: var(--muted); }
+.tile.locked svg { width: 1.5rem; height: 1.5rem; }
+.tile.final { color: var(--accent); }
+
+/* Viewer for a photo or video */
+.lightbox {
+  position: fixed; inset: 0; z-index: 20; background: var(--overlay);
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 0.75rem;
+  overflow-y: auto;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3.75rem);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.lb-body { display: flex; justify-content: center; max-width: 100%; min-height: 0; }
+.lb-body img, .lb-body video { display: block; max-width: 100%; max-height: 58vh; max-height: 58dvh; border-radius: 0.25rem; background: #000; }
+.lb-note { max-width: 26rem; text-align: center; color: var(--overlay-fg); }
+.lb-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.375rem; line-height: 1.2; text-wrap: balance; }
+.lb-msg { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
+.lb-date { margin: 0; color: var(--overlay-fg); font-size: 0.875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.lb-close {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 0.75rem); right: max(0.75rem, env(safe-area-inset-right, 0px));
+  width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%;
+  background: var(--overlay-fg); color: var(--overlay); font-size: 1.75rem; line-height: 1; cursor: pointer;
+}
+
+/* Celebration */
+.balloons { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 0 0.5rem; overflow: visible; }
+.balloon { animation: bob 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.balloon:nth-child(2) { animation-delay: -1s; animation-duration: 4.6s; }
+.balloon:nth-child(3) { animation-delay: -2s; animation-duration: 3.8s; }
+.balloon:nth-child(4) { animation-delay: -0.5s; animation-duration: 5s; }
+.balloon:nth-child(5) { animation-delay: -1.6s; animation-duration: 4.2s; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+
+.cake { display: block; width: min(15rem, 70%); height: auto; margin: 0 0 1.5rem; }
+.flame { fill: var(--gold); transform-box: fill-box; transform-origin: center bottom; animation: flicker 0.9s ease-in-out infinite alternate; }
+.flame:nth-of-type(2) { animation-delay: -0.3s; }
+.flame:nth-of-type(3) { animation-delay: -0.6s; }
+@keyframes flicker { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(0.85, 1.15) rotate(3deg); } }
+
+.big-title {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.5rem, 13vw, 4rem); line-height: 1.02; letter-spacing: -0.02em;
+  margin: 0 0 1rem; text-wrap: balance;
+}
+.big-title em { display: block; font-style: italic; font-weight: 500; color: var(--accent); }
+.lead { font-size: 1.125rem; color: var(--muted); margin: 0 0 2rem; }
+
+.wishes { display: grid; gap: 1rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.wishes li {
+  font-family: var(--display); font-size: 1.25rem; line-height: 1.4; font-weight: 500;
+  padding: 1rem 1.125rem; background: var(--paper); border: 1px solid var(--line); border-radius: 0.5rem;
+  text-wrap: pretty;
+}
+.wishes li small {
+  display: block; font-family: var(--body); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.375rem;
+}
+.sign { font-family: var(--display); font-style: italic; font-size: 1.375rem; color: var(--accent); margin: 0 0 2.5rem; }
+#hero { margin: 0 0 2rem; }
+
+.hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.hearts span { position: absolute; bottom: -2rem; color: var(--accent); opacity: 0; animation: rise linear infinite; }
+@keyframes rise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.55; }
+  100% { transform: translateY(-115vh) translateX(1.5rem); opacity: 0; }
+}
+canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+@media (prefers-reduced-motion: reduce) {
+  canvas#confetti, .hearts { display: none; }
+  .balloon, .flame { animation: none; }
+}
+</style>
+
+<style>
+[hidden] { display: none !important; }
+html { color-scheme: light; }
+body { margin: 0; }
+img { max-width: 100%; }
+</style>
+</head>
+<body>
+<main>
+  <section id="countdown">
+    <p class="eyebrow">14 December</p>
+    <h1>Your birthday is <em>almost here.</em></h1>
+
+    <div class="days">
+      <span class="days-num" id="d">--</span>
+      <span class="days-label" id="dl">days to go</span>
+    </div>
+
+    <dl class="clock" aria-label="Time left">
+      <div><dd id="h">--</dd><dt>hours</dt></div>
+      <div><dd id="m">--</dd><dt>minutes</dt></div>
+      <div><dd id="s">--</dd><dt>seconds</dt></div>
+    </dl>
+
+    <div class="dots-wrap">
+      <p>One dot for every day left. The big one is you.</p>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+
+    <p class="note">Every day closer, I'm thinking about how to make this one special for you.</p>
+
+    <section class="surprises">
+      <h2 class="section-title">A surprise every day</h2>
+      <p class="sub" id="sub"></p>
+      <div id="featuredSlot"></div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+  </section>
+
+  <section id="celebration" hidden>
+    <svg class="balloons" viewBox="0 0 360 150" aria-hidden="true">
+      <g class="balloon"><line x1="50" y1="78" x2="58" y2="148" stroke="var(--muted)" stroke-width="1.5"/><ellipse cx="50" cy="48" rx="30" ry="36" fill="var(--accent)"/><ellipse cx="40" cy="36" rx="7" ry="11" fill="#fff" opacity="0.35"/></g>
+      <g class="balloon"><line x1="130" y1="86" x2="124" y2="148" stroke="var(--muted)" stroke-width="1.5"/><ellipse cx="130" cy="56" rx="28" ry="34" fill="var(--gold)"/><ellipse cx="121" cy="44" rx="6" ry="10" fill="#fff" opacity="0.4"/></g>
+      <g class="balloon"><line x1="206" y1="74" x2="212" y2="148" stroke="var(--muted)" stroke-width="1.5"/><ellipse cx="206" cy="44" rx="31" ry="37" fill="var(--blush)"/><ellipse cx="196" cy="32" rx="7" ry="11" fill="#fff" opacity="0.45"/></g>
+      <g class="balloon"><line x1="282" y1="88" x2="276" y2="148" stroke="var(--muted)" stroke-width="1.5"/><ellipse cx="282" cy="58" rx="27" ry="33" fill="var(--accent)" opacity="0.8"/><ellipse cx="274" cy="47" rx="6" ry="9" fill="#fff" opacity="0.35"/></g>
+      <g class="balloon"><line x1="334" y1="76" x2="338" y2="148" stroke="var(--muted)" stroke-width="1.5"/><ellipse cx="334" cy="48" rx="22" ry="28" fill="var(--gold)" opacity="0.85"/><ellipse cx="327" cy="39" rx="5" ry="8" fill="#fff" opacity="0.4"/></g>
+    </svg>
+
+    <svg class="cake" viewBox="0 0 220 200" aria-hidden="true">
+      <ellipse cx="110" cy="186" rx="104" ry="10" fill="var(--line)"/>
+      <rect x="22" y="118" width="176" height="64" rx="10" fill="var(--accent)"/>
+      <path d="M22 130 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q10 10 10 0 v-12 h-176 z" fill="var(--paper)"/>
+      <rect x="52" y="76" width="116" height="48" rx="9" fill="var(--blush)"/>
+      <path d="M52 86 q12 14 24 0 q12 14 24 0 q12 14 24 0 q12 14 24 0 q8 8 8 0 v-10 h-104 z" fill="var(--paper)"/>
+      <rect x="76" y="46" width="5" height="30" rx="2" fill="var(--gold)"/>
+      <rect x="107" y="46" width="5" height="30" rx="2" fill="var(--accent)"/>
+      <rect x="138" y="46" width="5" height="30" rx="2" fill="var(--gold)"/>
+      <path class="flame" d="M78.5 24 c6 8 6 14 0 20 c-6 -6 -6 -12 0 -20z"/>
+      <path class="flame" d="M109.5 24 c6 8 6 14 0 20 c-6 -6 -6 -12 0 -20z"/>
+      <path class="flame" d="M140.5 24 c6 8 6 14 0 20 c-6 -6 -6 -12 0 -20z"/>
+      <circle cx="70" cy="152" r="4" fill="var(--paper)"/><circle cx="110" cy="158" r="4" fill="var(--paper)"/><circle cx="150" cy="152" r="4" fill="var(--paper)"/>
+    </svg>
+
+    <p class="eyebrow">14 December</p>
+    <h2 class="big-title">Happy Birthday,<em>my sweet heart.</em></h2>
+    <p class="lead">Today belongs to you, my love, and so does every smile on my face. I love you.</p>
+
+    <div id="hero"></div>
+
+    <ul class="wishes">
+      <li><small>My wish for your days</small>May this year bring you more laughter than you can count and more peace than you ask for.</li>
+      <li><small>My wish for your dreams</small>May every dream you keep quiet find its way to you, one at a time.</li>
+      <li><small>My wish for your heart</small>May you always know how deeply you are loved, today and on every day after.</li>
+    </ul>
+    <p class="sign">Forever yours, your boyfriend</p>
+
+    <h2 class="section-title">Every surprise, together</h2>
+    <p class="sub">Tap any one to see it again.</p>
+    <div class="tiles" id="tilesAll"></div>
+  </section>
+</main>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Surprise" hidden>
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+  <div class="lb-body" id="lbBody"></div>
+  <div class="lb-note"><p class="lb-title" id="lbTitle"></p><p class="lb-msg" id="lbMsg"></p></div>
+  <p class="lb-date" id="lbDate"></p>
+</div>
+<div class="hearts" id="hearts" aria-hidden="true" hidden></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  var DAY = 86400000;
+  var el = function (id) { return document.getElementById(id); };
+  var dotCount = -1;
+  var renderedKey = -1;
+  var celebrated = false;
+  var offset = 0;
+  var lastFocus = null;
+
+  // One surprise unlocks at midnight (India time) on each date. The last photo waits for the 14th.
+  var ITEMS = [
+    { date: '2026-12-05', title: "You are my calm.", msg: "Since you came into my life, even my busiest days feel peaceful. Loving you is the calmest thing I know.", type: 'photo', full: 'media/p1.jpg', thumb: 'media/p1-t.jpg', pos: 'center 48%' },
+    { date: '2026-12-06', title: "You are my favourite smile.", msg: "Nothing lifts my heart faster than seeing my girl happy. Your smile is my favourite view in the world.", type: 'photo', full: 'media/p2.jpg', thumb: 'media/p2-t.jpg', pos: '66% 20%' },
+    { date: '2026-12-07', title: "You are my home.", msg: "Wherever I am, being with you feels like coming home. I fall for you a little more every single day.", type: 'photo', full: 'media/p3.jpg', thumb: 'media/p3-t.jpg', pos: 'center 38%' },
+    { date: '2026-12-08', title: "You are my strength.", msg: "You believe in me on the days I forget to believe in myself. Having you by my side makes me braver, my love.", type: 'photo', full: 'media/p4.jpg', thumb: 'media/p4-t.jpg', pos: 'center 36%' },
+    { date: '2026-12-09', title: "You are my best friend.", msg: "My girlfriend, my best friend, my safe place. With you I can be completely myself, and that is the rarest thing I have ever found.", type: 'photo', full: 'media/p5.jpg', thumb: 'media/p5-t.jpg', pos: 'center 50%' },
+    { date: '2026-12-10', title: "You are my person.", msg: "On every trip and every ordinary evening, in any crowd, I would choose you again. Always you.", type: 'photo', full: 'media/p6.jpg', thumb: 'media/p6-t.jpg', pos: 'center 42%' },
+    { date: '2026-12-11', title: "Press play, this one is for you.", msg: "I keep little moments of us close, because they are what my happiest days are made of.", type: 'video', src: 'media/v1.mp4', poster: 'media/v1-p.jpg', thumb: 'media/v1-t.jpg', pos: 'center' },
+    { date: '2026-12-12', title: "You make ordinary days special.", msg: "Even the simplest moments turn into my favourites when I spend them with you, my love.", type: 'video', src: 'media/v2.mp4', poster: 'media/v2-p.jpg', thumb: 'media/v2-t.jpg', pos: 'center' },
+    { date: '2026-12-13', title: "One more sleep.", msg: "Tomorrow is all yours, my girl. I wanted you to know today how lucky I feel to be the one who gets to love you.", type: 'video', src: 'media/v3.mp4', poster: 'media/v3-p.jpg', thumb: 'media/v3-t.jpg', pos: 'center' },
+    { date: '2026-12-14', title: "You are the best thing in my life.", msg: "Happy birthday, my sweet heart. I love you more than I know how to say, and I will keep showing you every day.", type: 'photo', full: 'media/p7.jpg', thumb: 'media/p7-t.jpg', pos: 'center 30%', final: true }
+  ];
+
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M10 8l6 4-6 4z" fill="var(--bg)"/></svg>';
+  var LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  var HEART = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.4c0 5.7-7.5 10.3-7.5 10.3z"/></svg>';
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function dayNum(it) { return parseInt(it.date.slice(8), 10); }
+  function dateLabel(it) { return dayNum(it) + ' Dec'; }
+  function dateLong(it) { return dayNum(it) + ' December'; }
+  function unlockAt(it) { return new Date(it.date + 'T00:00:00+05:30').getTime(); }
+
+  // Preview helper: add #day-9 to the link to see the page as it looks on 9 December.
+  function readHash() {
+    var m = /^#day-(\d{1,2})$/.exec(location.hash);
+    offset = m ? new Date('2026-12-' + pad(+m[1]) + 'T12:00:00+05:30').getTime() - Date.now() : 0;
+  }
+  function nowMs() { return Date.now() + offset; }
+
+  // Her birthday: 14 December, midnight India time.
+  function getTarget(now) {
+    var y = now.getUTCFullYear();
+    for (var i = -1; i <= 1; i++) {
+      var t = new Date((y + i) + '-12-14T00:00:00+05:30').getTime();
+      if (now.getTime() < t + DAY) return t;
+    }
+    return new Date((y + 2) + '-12-14T00:00:00+05:30').getTime();
+  }
+
+  /* ---------- tiles, featured card, viewer ---------- */
+  function tile(it, now) {
+    if (unlockAt(it) > now) {
+      var d = document.createElement('div');
+      d.className = 'tile locked' + (it.final ? ' final' : '');
+      d.setAttribute('role', 'img');
+      d.setAttribute('aria-label', dateLong(it) + ', opens on that day');
+      d.innerHTML = (it.final ? HEART : LOCK) + '<span class="tile-date">' + dateLabel(it) + '</span>';
+      return d;
+    }
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tile';
+    b.setAttribute('aria-label', 'Open the surprise from ' + dateLong(it));
+    var img = document.createElement('img');
+    img.src = it.thumb; img.alt = ''; img.loading = 'lazy';
+    img.style.objectPosition = it.pos || 'center 35%';
+    b.appendChild(img);
+    var s = document.createElement('span');
+    s.className = 'tile-date'; s.textContent = dateLabel(it);
+    b.appendChild(s);
+    if (it.type === 'video') {
+      var p = document.createElement('span');
+      p.className = 'play'; p.innerHTML = PLAY;
+      b.appendChild(p);
+    }
+    b.addEventListener('click', function () { openViewer(it, b); });
+    return b;
+  }
+
+  function bigCard(it, label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'featured';
+    b.setAttribute('aria-label', 'Open the surprise from ' + dateLong(it));
+    var frame = document.createElement('span');
+    frame.className = 'frame';
+    var img = document.createElement('img');
+    img.src = it.type === 'video' ? it.poster : it.full;
+    img.alt = '';
+    img.style.objectPosition = it.pos || 'center 35%';
+    frame.appendChild(img);
+    if (it.type === 'video') {
+      var p = document.createElement('span');
+      p.className = 'play-big'; p.innerHTML = PLAY;
+      frame.appendChild(p);
+    }
+    b.appendChild(frame);
+    var cap = document.createElement('span');
+    cap.className = 'cap';
+    var a = document.createElement('strong'); a.textContent = label;
+    var c = document.createElement('span'); c.textContent = dateLong(it);
+    cap.appendChild(a); cap.appendChild(c);
+    b.appendChild(cap);
+    if (it.title) {
+      var t = document.createElement('span');
+      t.className = 'msg-title'; t.textContent = it.title;
+      b.appendChild(t);
+      var mm = document.createElement('span');
+      mm.className = 'msg'; mm.textContent = it.msg || '';
+      b.appendChild(mm);
+    }
+    b.addEventListener('click', function () { openViewer(it, b); });
+    return b;
+  }
+
+  function renderSurprises(now) {
+    var unlocked = ITEMS.filter(function (it) { return unlockAt(it) <= now; });
+    if (unlocked.length === renderedKey) return;
+    renderedKey = unlocked.length;
+
+    var tiles = el('tiles');
+    tiles.innerHTML = '';
+    ITEMS.forEach(function (it) { tiles.appendChild(tile(it, now)); });
+
+    var slot = el('featuredSlot');
+    slot.innerHTML = '';
+    if (unlocked.length) {
+      var latest = unlocked[unlocked.length - 1];
+      var isToday = now < unlockAt(latest) + DAY;
+      slot.appendChild(bigCard(latest, isToday ? "Today's surprise" : 'Latest surprise'));
+      el('sub').textContent = 'A new photo or video opens each morning. Come back tomorrow for the next one.';
+    } else {
+      el('sub').textContent = 'Your first surprise opens on ' + dateLong(ITEMS[0]) + '. After that, a new one opens every morning.';
+    }
+  }
+
+  function openViewer(it, from) {
+    lastFocus = from || null;
+    var body = el('lbBody');
+    body.innerHTML = '';
+    var m;
+    if (it.type === 'video') {
+      m = document.createElement('video');
+      m.controls = true; m.setAttribute('playsinline', ''); m.preload = 'metadata';
+      m.poster = it.poster; m.src = it.src;
+    } else {
+      m = new Image();
+      m.src = it.full; m.alt = 'Surprise from ' + dateLong(it);
+    }
+    body.appendChild(m);
+    el('lbDate').textContent = dateLong(it);
+    el('lbTitle').textContent = it.title || '';
+    el('lbMsg').textContent = it.msg || '';
+    el('lb').hidden = false;
+    document.body.style.overflow = 'hidden';
+    el('lbClose').focus();
+    if (it.type === 'video') { var pr = m.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
+  function closeViewer() {
+    var v = el('lbBody').querySelector('video');
+    if (v) v.pause();
+    el('lbBody').innerHTML = '';
+    el('lb').hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  el('lbClose').addEventListener('click', closeViewer);
+  el('lb').addEventListener('click', function (e) { if (e.target === el('lb') || e.target === el('lbBody')) closeViewer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el('lb').hidden) closeViewer(); });
+
+  /* ---------- celebration ---------- */
+  function celebrate() {
+    el('countdown').hidden = true;
+    el('celebration').hidden = false;
+    if (celebrated) return;
+    celebrated = true;
+    var last = ITEMS[ITEMS.length - 1];
+    el('hero').appendChild(bigCard(last, 'For you'));
+    var all = el('tilesAll');
+    ITEMS.forEach(function (it) { all.appendChild(tile(it, Infinity)); });
+    buildHearts();
+    confetti();
+  }
+
+  function buildHearts() {
+    var box = el('hearts');
+    box.innerHTML = '';
+    for (var i = 0; i < 16; i++) {
+      var s = document.createElement('span');
+      s.textContent = '♥';
+      s.style.left = (Math.random() * 96) + '%';
+      s.style.fontSize = (14 + Math.random() * 22) + 'px';
+      s.style.animationDuration = (9 + Math.random() * 8) + 's';
+      s.style.animationDelay = (-Math.random() * 14) + 's';
+      box.appendChild(s);
+    }
+    box.hidden = false;
+  }
+
+  function tick() {
+    var nowMsVal = nowMs();
+    var now = new Date(nowMsVal);
+    var diff = getTarget(now) - nowMsVal;
+    if (location.hash === '#birthday' || diff <= 0) { celebrate(); return; }
+
+    el('countdown').hidden = false;
+    el('celebration').hidden = true;
+    var days = Math.floor(diff / DAY);
+    el('d').textContent = days;
+    el('dl').textContent = days === 1 ? 'day to go' : 'days to go';
+    el('h').textContent = pad(Math.floor((diff % DAY) / 3600000));
+    el('m').textContent = pad(Math.floor((diff % 3600000) / 60000));
+    el('s').textContent = pad(Math.floor((diff % 60000) / 1000));
+
+    var n = Math.min(Math.ceil(diff / DAY), 31);
+    if (n !== dotCount) {
+      dotCount = n;
+      var box = el('dots');
+      box.innerHTML = '';
+      for (var i = 0; i < n; i++) box.appendChild(document.createElement('span'));
+    }
+    renderSurprises(nowMsVal);
+  }
+
+  function confetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cv = el('confetti');
+    var ctx = cv.getContext('2d');
+    var w, h, ratio = window.devicePixelRatio || 1;
+    function size() {
+      w = window.innerWidth; h = window.innerHeight;
+      cv.width = w * ratio; cv.height = h * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    size();
+    window.addEventListener('resize', size);
+    var colors = ['#e91e63', '#ff7aa8', '#ffb300', '#ff5252', '#f8bbd0', '#7e57c2'];
+    var parts = [];
+    for (var i = 0; i < 160; i++) {
+      parts.push({
+        x: Math.random() * w, y: -20 - Math.random() * h * 0.6,
+        vx: (Math.random() - 0.5) * 2, vy: 2 + Math.random() * 3,
+        r: 4 + Math.random() * 5, a: Math.random() * 6.28, va: (Math.random() - 0.5) * 0.2,
+        c: colors[(Math.random() * colors.length) | 0]
+      });
+    }
+    var start = performance.now();
+    function frame(t) {
+      ctx.clearRect(0, 0, w, h);
+      var alive = false;
+      parts.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.a += p.va;
+        if (p.y < h + 20) alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.a);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        ctx.restore();
+      });
+      if (alive && t - start < 9000) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, w, h);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('hashchange', function () { readHash(); renderedKey = -1; tick(); });
+  readHash();
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
