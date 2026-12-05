@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap">
 <style>
-/* Layout: one left-aligned column. Before the 14th: huge day count, h/m/s, one dot per day, then a photo or video that unlocks each day. On the 14th: balloons, cake, the last photo, wishes, every surprise together. */
+/* Layout: one left-aligned column. Before the 14th: huge day count, h/m/s, one dot per day, then a photo or video and a song that unlock each day. On the 14th: balloons, cake, the last photo, wishes, every surprise and song together. */
 :root {
   --bg: #fbeef0;
   --fg: #3a1220;
@@ -53,7 +53,7 @@ body {
 }
 main { width: 100%; max-width: 32rem; margin: 0 auto; min-width: 0; position: relative; z-index: 2; }
 button { font: inherit; color: inherit; }
-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .eyebrow {
   font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
@@ -110,6 +110,7 @@ h2.section-title {
 
 /* Daily surprises */
 .surprises { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.75rem; }
+.surprises + .surprises { margin-top: 2.5rem; }
 .sub { margin: 0 0 1.25rem; color: var(--muted); }
 .featured {
   display: block; width: 100%; padding: 0.5rem 0.5rem 0.75rem; margin: 0 0 1rem;
@@ -145,7 +146,48 @@ button.tile { cursor: pointer; }
 .tile.locked svg { width: 1.5rem; height: 1.5rem; }
 .tile.final { color: var(--accent); }
 
-/* Viewer for a photo or video */
+/* Songs */
+.songcard {
+  display: block; width: 100%; padding: 1.125rem 1.125rem 1.25rem; margin: 0 0 1rem;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 0.5rem;
+  text-align: left; cursor: pointer;
+}
+.songcard .top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.songcard .label { color: var(--accent); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.songcard .when { color: var(--muted); font-size: 0.875rem; }
+.songcard .name {
+  display: block; margin-top: 0.75rem; font-family: var(--display); font-weight: 700;
+  font-size: 1.625rem; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance;
+}
+.songcard .film { display: block; margin-top: 0.125rem; color: var(--muted); font-size: 0.9375rem; }
+.songcard .msg { display: block; margin-top: 0.75rem; line-height: 1.5; text-wrap: pretty; }
+.songcard .go {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem; border-radius: 2rem; background: var(--accent); color: var(--bg);
+  font-size: 0.9375rem; font-weight: 600;
+}
+.songcard .go svg { width: 1.5rem; height: 1.5rem; display: block; }
+
+.songlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.songlist li { border-bottom: 1px solid var(--line); }
+.songrow {
+  display: flex; align-items: center; gap: 0.875rem; width: 100%; padding: 0.75rem 0;
+  background: none; border: 0; text-align: left; cursor: pointer;
+}
+.songrow .d {
+  flex: none; width: 3.25rem; color: var(--accent); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.songrow .t { flex: 1; min-width: 0; }
+.songrow .t b { display: block; font-family: var(--display); font-weight: 700; font-size: 1.0625rem; line-height: 1.25; }
+.songrow .t span { display: block; color: var(--muted); font-size: 0.8125rem; }
+.songrow .i { flex: none; width: 1.5rem; height: 1.5rem; color: var(--accent); }
+.songrow .i svg { display: block; width: 100%; height: 100%; }
+.songrow.locked { cursor: default; color: var(--muted); }
+.songrow.locked .d, .songrow.locked .i { color: var(--muted); }
+.songrow.locked .t b { font-weight: 500; }
+
+/* Viewer for a photo, video or song */
 .lightbox {
   position: fixed; inset: 0; z-index: 20; background: var(--overlay);
   display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 0.75rem;
@@ -157,15 +199,57 @@ button.tile { cursor: pointer; }
 }
 .lb-body { display: flex; justify-content: center; max-width: 100%; min-height: 0; }
 .lb-body img, .lb-body video { display: block; max-width: 100%; max-height: 58vh; max-height: 58dvh; border-radius: 0.25rem; background: #000; }
+.lb-body.wide { width: 100%; max-width: 32rem; }
+.lb-body iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 0.25rem; background: #000; }
+.song-ph {
+  width: 100%; max-width: 24rem; padding: 2rem 1.5rem; text-align: center; color: var(--overlay-fg);
+  border: 1px dashed var(--blush); border-radius: 0.5rem;
+}
+.song-ph svg { width: 3rem; height: 3rem; color: var(--blush); display: block; margin: 0 auto 0.75rem; }
+.song-ph p { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
 .lb-note { max-width: 26rem; text-align: center; color: var(--overlay-fg); }
 .lb-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.375rem; line-height: 1.2; text-wrap: balance; }
 .lb-msg { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
 .lb-date { margin: 0; color: var(--overlay-fg); font-size: 0.875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.lb-link {
+  display: inline-block; margin-top: 0.875rem; padding: 0.625rem 1.25rem; border-radius: 2rem;
+  background: var(--blush); color: var(--overlay); font-weight: 600; text-decoration: none;
+}
 .lb-close {
   position: fixed; top: calc(env(safe-area-inset-top, 0px) + 0.75rem); right: max(0.75rem, env(safe-area-inset-right, 0px));
   width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%;
   background: var(--overlay-fg); color: var(--overlay); font-size: 1.75rem; line-height: 1; cursor: pointer;
 }
+
+/* Welcome screen: one tap starts today's song */
+.gate {
+  position: fixed; inset: 0; z-index: 30; background: var(--bg);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 2rem max(16px, env(safe-area-inset-left, 0px));
+}
+.gate-inner { max-width: 22rem; }
+.gate .heart { width: 4rem; height: 4rem; color: var(--accent); margin: 0 auto 1.25rem; animation: bob 3s ease-in-out infinite; }
+.gate .heart svg { display: block; width: 100%; height: 100%; }
+.gate h2 { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.1; margin: 0 0 0.5rem; text-wrap: balance; }
+.gate p { margin: 0 0 1.75rem; color: var(--muted); }
+.gate button {
+  border: 0; border-radius: 3rem; background: var(--accent); color: var(--bg);
+  padding: 0.875rem 2rem; font-size: 1.0625rem; font-weight: 600; cursor: pointer;
+}
+
+/* Background player: the song keeps playing while she scrolls */
+.mini {
+  position: fixed; z-index: 15; right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  width: 13rem; background: var(--paper); border: 1px solid var(--line); border-radius: 0.5rem;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.25); overflow: hidden;
+}
+.mini iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; }
+.mini-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.5rem 0.375rem 0.75rem; font-size: 0.8125rem; }
+.mini-bar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.mini-bar button { flex: none; width: 1.75rem; height: 1.75rem; border: 0; border-radius: 50%; background: var(--line); color: var(--fg); font-size: 1.125rem; line-height: 1; cursor: pointer; }
+.mini audio { display: block; width: 100%; height: 2.75rem; }
+body.has-mini { padding-bottom: 9rem; }
 
 /* Celebration */
 .balloons { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 0 0.5rem; overflow: visible; }
@@ -201,7 +285,9 @@ button.tile { cursor: pointer; }
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.375rem;
 }
 .sign { font-family: var(--display); font-style: italic; font-size: 1.375rem; color: var(--accent); margin: 0 0 2.5rem; }
-#hero { margin: 0 0 2rem; }
+#hero { margin: 0 0 1rem; }
+#songHero { margin: 0 0 2rem; }
+#celebration .songlist { margin-bottom: 2.5rem; }
 
 .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 .hearts span { position: absolute; bottom: -2rem; color: var(--accent); opacity: 0; animation: rise linear infinite; }
@@ -228,7 +314,7 @@ img { max-width: 100%; }
 <main>
   <section id="countdown">
     <p class="eyebrow">14 December</p>
-    <h1>Akshu, your birthday is <em>almost here.</em></h1>
+    <h1>Your birthday is <em>almost here.</em></h1>
 
     <div class="days">
       <span class="days-num" id="d">--</span>
@@ -246,13 +332,20 @@ img { max-width: 100%; }
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
 
-    <p class="note">Every day closer, I'm thinking about how to make this one special for you, Akshu.</p>
+    <p class="note">Every day closer, I'm thinking about how to make this one special for you.</p>
 
     <section class="surprises">
       <h2 class="section-title">A surprise every day</h2>
       <p class="sub" id="sub"></p>
       <div id="featuredSlot"></div>
       <div class="tiles" id="tiles"></div>
+    </section>
+
+    <section class="surprises">
+      <h2 class="section-title">A song every day</h2>
+      <p class="sub" id="subSongs"></p>
+      <div id="songSlot"></div>
+      <ul class="songlist" id="songList"></ul>
     </section>
   </section>
 
@@ -281,10 +374,11 @@ img { max-width: 100%; }
     </svg>
 
     <p class="eyebrow">14 December</p>
-    <h2 class="big-title">Happy Birthday, Akshu<em>my sweet heart.</em></h2>
-    <p class="lead">Today belongs to you, Akshu, and so does every smile on my face. I love you.</p>
+    <h2 class="big-title">Happy Birthday,<em>my sweet heart.</em></h2>
+    <p class="lead">Today belongs to you, my love, and so does every smile on my face. I love you.</p>
 
     <div id="hero"></div>
+    <div id="songHero"></div>
 
     <ul class="wishes">
       <li><small>My wish for your days</small>May this year bring you more laughter than you can count and more peace than you ask for.</li>
@@ -295,15 +389,35 @@ img { max-width: 100%; }
 
     <h2 class="section-title">Every surprise, together</h2>
     <p class="sub">Tap any one to see it again.</p>
-    <div class="tiles" id="tilesAll"></div>
+    <div class="tiles" id="tilesAll" style="margin-bottom:2.5rem"></div>
+
+    <h2 class="section-title">Every song, together</h2>
+    <p class="sub">Tap any one to play it again.</p>
+    <ul class="songlist" id="songListAll"></ul>
   </section>
 </main>
 
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Surprise" hidden>
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
   <div class="lb-body" id="lbBody"></div>
-  <div class="lb-note"><p class="lb-title" id="lbTitle"></p><p class="lb-msg" id="lbMsg"></p></div>
+  <div class="lb-note">
+    <p class="lb-title" id="lbTitle"></p>
+    <p class="lb-msg" id="lbMsg"></p>
+    <a class="lb-link" id="lbLink" href="#" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+  </div>
   <p class="lb-date" id="lbDate"></p>
+</div>
+<div class="mini" id="mini" hidden>
+  <div id="miniFrame"></div>
+  <div class="mini-bar"><span id="miniName"></span><button type="button" id="miniClose" aria-label="Stop the song">&times;</button></div>
+</div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Welcome" hidden>
+  <div class="gate-inner">
+    <div class="heart" id="gateHeart" aria-hidden="true"></div>
+    <h2>Your surprise is ready</h2>
+    <p>Tap once and today's song, <span id="gateSong"></span>, starts playing in the background.</p>
+    <button type="button" id="gateBtn">Tap to open</button>
+  </div>
 </div>
 <div class="hearts" id="hearts" aria-hidden="true" hidden></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -314,33 +428,81 @@ img { max-width: 100%; }
   var el = function (id) { return document.getElementById(id); };
   var dotCount = -1;
   var renderedKey = -1;
+  var songKey = -1;
   var celebrated = false;
   var offset = 0;
   var lastFocus = null;
 
   // One surprise unlocks at midnight (India time) on each date. The last photo waits for the 14th.
   var ITEMS = [
-    { date: '2026-12-05', title: "You are my calm.", msg: "Since you came into my life, even my busiest days feel peaceful. Loving you is the calmest thing I know, Akshu.", type: 'photo', full: 'media/p1.jpg', thumb: 'media/p1-t.jpg', pos: 'center 48%' },
-    { date: '2026-12-06', title: "You are my favourite smile.", msg: "Nothing lifts my heart faster than seeing you happy, Akshu. Your smile is my favourite view in the world.", type: 'photo', full: 'media/p2.jpg', thumb: 'media/p2-t.jpg', pos: '66% 20%' },
+    { date: '2026-12-05', title: "You are my calm.", msg: "Since you came into my life, even my busiest days feel peaceful. Loving you is the calmest thing I know.", type: 'photo', full: 'media/p1.jpg', thumb: 'media/p1-t.jpg', pos: 'center 48%' },
+    { date: '2026-12-06', title: "You are my favourite smile.", msg: "Nothing lifts my heart faster than seeing my girl happy. Your smile is my favourite view in the world.", type: 'photo', full: 'media/p2.jpg', thumb: 'media/p2-t.jpg', pos: '66% 20%' },
     { date: '2026-12-07', title: "You are my home.", msg: "Wherever I am, being with you feels like coming home. I fall for you a little more every single day.", type: 'photo', full: 'media/p3.jpg', thumb: 'media/p3-t.jpg', pos: 'center 38%' },
-    { date: '2026-12-08', title: "You are my strength.", msg: "You believe in me on the days I forget to believe in myself. Having you by my side makes me braver, Akshu.", type: 'photo', full: 'media/p4.jpg', thumb: 'media/p4-t.jpg', pos: 'center 36%' },
+    { date: '2026-12-08', title: "You are my strength.", msg: "You believe in me on the days I forget to believe in myself. Having you by my side makes me braver, my love.", type: 'photo', full: 'media/p4.jpg', thumb: 'media/p4-t.jpg', pos: 'center 36%' },
     { date: '2026-12-09', title: "You are my best friend.", msg: "My girlfriend, my best friend, my safe place. With you I can be completely myself, and that is the rarest thing I have ever found.", type: 'photo', full: 'media/p5.jpg', thumb: 'media/p5-t.jpg', pos: 'center 50%' },
     { date: '2026-12-10', title: "You are my person.", msg: "On every trip and every ordinary evening, in any crowd, I would choose you again. Always you.", type: 'photo', full: 'media/p6.jpg', thumb: 'media/p6-t.jpg', pos: 'center 42%' },
     { date: '2026-12-11', title: "Press play, this one is for you.", msg: "I keep little moments of us close, because they are what my happiest days are made of.", type: 'video', src: 'media/v1.mp4', poster: 'media/v1-p.jpg', thumb: 'media/v1-t.jpg', pos: 'center' },
-    { date: '2026-12-12', title: "You make ordinary days special.", msg: "Even the simplest moments turn into my favourites when I spend them with you, Akshu.", type: 'video', src: 'media/v2.mp4', poster: 'media/v2-p.jpg', thumb: 'media/v2-t.jpg', pos: 'center' },
-    { date: '2026-12-13', title: "One more sleep.", msg: "Tomorrow is all yours, Akshu. I wanted you to know today how lucky I feel to be the one who gets to love you.", type: 'video', src: 'media/v3.mp4', poster: 'media/v3-p.jpg', thumb: 'media/v3-t.jpg', pos: 'center' },
-    { date: '2026-12-14', title: "You are the best thing in my life.", msg: "Happy birthday, Akshu, my sweet heart. I love you more than I know how to say, and I will keep showing you every day.", type: 'photo', full: 'media/p7.jpg', thumb: 'media/p7-t.jpg', pos: 'center 30%', final: true }
+    { date: '2026-12-12', title: "You make ordinary days special.", msg: "Even the simplest moments turn into my favourites when I spend them with you, my love.", type: 'video', src: 'media/v2.mp4', poster: 'media/v2-p.jpg', thumb: 'media/v2-t.jpg', pos: 'center' },
+    { date: '2026-12-13', title: "One more sleep.", msg: "Tomorrow is all yours, my girl. I wanted you to know today how lucky I feel to be the one who gets to love you.", type: 'video', src: 'media/v3.mp4', poster: 'media/v3-p.jpg', thumb: 'media/v3-t.jpg', pos: 'center' },
+    { date: '2026-12-14', title: "You are the best thing in my life.", msg: "Happy birthday, my sweet heart. I love you more than I know how to say, and I will keep showing you every day.", type: 'photo', full: 'media/p7.jpg', thumb: 'media/p7-t.jpg', pos: 'center 30%', final: true }
+  ];
+
+  // One song unlocks at midnight (India time) on each date.
+  // To play a song inside this page, paste its YouTube link (or just the 11-character video ID) into "yt",
+  // for example yt: 'https://youtu.be/abc123XYZ_0'.
+  // Once "yt" is filled in, a welcome screen appears and today's song starts playing after one tap.
+  // "audio" is your own mp3 in the media folder (song-1.mp3 for 6 Dec ... song-9.mp3 for 14 Dec). It is used first;
+  // if the file is missing, the YouTube video is used instead.
+  // While both are missing, the song opens on YouTube search instead.
+  var SONGS = [
+    { date: '2026-12-06', name: 'Challa Gaali Thakuthunna', film: 'Yevade Subramanyam', yt: '6LgQ0kK_AWA', audio: 'media/song-1.mp3',
+      q: 'Challa Gaali Thakuthunna Video Song Yevade Subramanyam Nani Malvika Vijay Deverakonda',
+      msg: "Like a cool breeze on the hottest day, that is how you arrived in my life. Everything felt lighter from the moment you were there." },
+    { date: '2026-12-07', name: 'Hoyna Hoyna', film: 'Gang Leader', yt: '91EzD9VgwGk', audio: 'media/song-2.mp3',
+      q: 'Gang Leader Hoyna Hoyna Video Telugu Nani Anirudh Vikram K Kumar',
+      msg: "Whatever comes our way, I am in, as long as it is with you. Every adventure feels better with you beside me." },
+    { date: '2026-12-08', name: 'Megham Karigena', film: 'Thiru', yt: '0IdqwA2GXgY', audio: 'media/song-3.mp3',
+      q: 'Megham Karigena Telugu Official Video Song Thiru Dhanush Anirudh Sun Pictures',
+      msg: "On the days I miss you, my heart feels like a heavy cloud. Then you smile, and everything pours out as happiness." },
+    { date: '2026-12-09', name: 'Andamaina Lokam', film: 'Shivam', yt: 'CrN3T0vDpt8', audio: 'media/song-4.mp3',
+      q: 'Andamaina Lokam Full Video Song Shivam Ram Pothineni Raashi Khanna Devi Sri Prasad',
+      msg: "My world looks more beautiful than I ever knew it could, and it is because you are in it." },
+    { date: '2026-12-10', name: 'Guruvaram', film: 'Kirrak Party', yt: 'eZTM_HFluo4', audio: 'media/song-5.mp3',
+      q: 'Guruvaram Full Video Song Kirrak Party Nikhil Siddharth Simran Sharan Koppisetty',
+      msg: "Thursday or any other day, a day with you is a lucky day. Meeting you is the best luck I have ever had." },
+    { date: '2026-12-11', name: 'Maate Vinadhuga', film: 'Taxiwaala', yt: 'd0wsNOzzoN8', audio: 'media/song-6.mp3',
+      q: 'Maate Vinadhuga Full Video Song Taxiwaala Vijay Deverakonda Priyanka Sid Sriram',
+      msg: "My heart does not listen to anyone anymore. It only knows one direction, and that is you." },
+    { date: '2026-12-12', name: 'Pilla O Pilla', film: 'Current Theega', yt: 'ibhTZExKjw8', audio: 'media/song-7.mp3',
+      q: 'Pilla O Pilla Full Video Song Current Theega Manoj Rakul Preet',
+      msg: "I could call you pilla a hundred times a day and it would still not be enough. You make me silly in the best way." },
+    { date: '2026-12-13', name: 'Po Pove Yekantham', film: 'Raghuvaran B.Tech', yt: 'ZWX1Dn7ozdM', audio: 'media/song-8.mp3',
+      q: 'Po Pove Yekantham Video Song Raghuvaran B-Tech Dhanush Amala Paul',
+      msg: "Let loneliness go far away. With you, I never feel alone, not even for a moment." },
+    { date: '2026-12-14', name: 'Athiloka Sundari', film: 'Sarrainodu', yt: '', audio: 'media/song-9.mp3',
+      q: 'Athiloka Sundari Full Video Song Sarrainodu Allu Arjun Rakul Preet',
+      msg: "You are the most beautiful girl in my whole world, today and every day. Happy birthday, my love.", final: true }
   ];
 
   var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M10 8l6 4-6 4z" fill="var(--bg)"/></svg>';
   var LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   var HEART = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.4c0 5.7-7.5 10.3-7.5 10.3z"/></svg>';
+  var NOTE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8.2l8-1.6v6.7A3.5 3.5 0 1 0 21 16.5V3z"/></svg>';
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function dayNum(it) { return parseInt(it.date.slice(8), 10); }
   function dateLabel(it) { return dayNum(it) + ' Dec'; }
   function dateLong(it) { return dayNum(it) + ' December'; }
   function unlockAt(it) { return new Date(it.date + 'T00:00:00+05:30').getTime(); }
+  function ytSearch(s) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s.q); }
+  function ytId(s) {
+    var v = (s.yt || '').trim();
+    if (!v) return '';
+    var m = /(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/.exec(v);
+    if (m) return m[1];
+    return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : '';
+  }
+  function ytWatch(s) { var id = ytId(s); return id ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(id) : ytSearch(s); }
 
   // Preview helper: add #day-9 to the link to see the page as it looks on 9 December.
   function readHash() {
@@ -446,10 +608,90 @@ img { max-width: 100%; }
     }
   }
 
+  /* ---------- songs ---------- */
+  function songCard(s, label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'songcard';
+    b.setAttribute('aria-label', 'Play ' + s.name);
+    var top = document.createElement('span');
+    top.className = 'top';
+    var a = document.createElement('span'); a.className = 'label'; a.textContent = label;
+    var w = document.createElement('span'); w.className = 'when'; w.textContent = dateLong(s);
+    top.appendChild(a); top.appendChild(w);
+    b.appendChild(top);
+    var n = document.createElement('span'); n.className = 'name'; n.textContent = s.name;
+    b.appendChild(n);
+    var f = document.createElement('span'); f.className = 'film'; f.textContent = s.film;
+    b.appendChild(f);
+    var m = document.createElement('span'); m.className = 'msg'; m.textContent = s.msg;
+    b.appendChild(m);
+    var g = document.createElement('span'); g.className = 'go';
+    g.innerHTML = PLAY + '<span>Play this song</span>';
+    b.appendChild(g);
+    b.addEventListener('click', function () { openSong(s, b); });
+    return b;
+  }
+
+  function songRow(s, now) {
+    var li = document.createElement('li');
+    var locked = unlockAt(s) > now;
+    var b = document.createElement(locked ? 'div' : 'button');
+    if (!locked) b.type = 'button';
+    b.className = 'songrow' + (locked ? ' locked' : '');
+    var d = document.createElement('span'); d.className = 'd'; d.textContent = dateLabel(s);
+    var t = document.createElement('span'); t.className = 't';
+    var nm = document.createElement('b'); nm.textContent = locked ? 'Opens on ' + dateLong(s) : s.name;
+    var fl = document.createElement('span'); fl.textContent = locked ? 'A surprise song' : s.film;
+    t.appendChild(nm); t.appendChild(fl);
+    var i = document.createElement('span'); i.className = 'i'; i.innerHTML = locked ? LOCK : NOTE;
+    b.appendChild(d); b.appendChild(t); b.appendChild(i);
+    if (locked) {
+      b.setAttribute('aria-label', dateLong(s) + ', song opens on that day');
+    } else {
+      b.setAttribute('aria-label', 'Play ' + s.name + ' from ' + dateLong(s));
+      b.addEventListener('click', function () { openSong(s, b); });
+    }
+    li.appendChild(b);
+    return li;
+  }
+
+  function renderSongs(now) {
+    var unlocked = SONGS.filter(function (s) { return unlockAt(s) <= now; });
+    if (unlocked.length === songKey) return;
+    songKey = unlocked.length;
+
+    var list = el('songList');
+    list.innerHTML = '';
+    SONGS.forEach(function (s) { list.appendChild(songRow(s, now)); });
+
+    var slot = el('songSlot');
+    slot.innerHTML = '';
+    if (unlocked.length) {
+      var latest = unlocked[unlocked.length - 1];
+      var isToday = now < unlockAt(latest) + DAY;
+      slot.appendChild(songCard(latest, isToday ? "Today's song" : 'Latest song'));
+      el('subSongs').textContent = 'A new song opens each morning, picked for you. Come back tomorrow for the next one.';
+    } else {
+      el('subSongs').textContent = 'Your first song opens on ' + dateLong(SONGS[0]) + '. After that, a new one opens every morning.';
+    }
+  }
+
+  function showLightbox(date, title, msg) {
+    el('lbDate').textContent = date;
+    el('lbTitle').textContent = title || '';
+    el('lbMsg').textContent = msg || '';
+    el('lb').hidden = false;
+    document.body.style.overflow = 'hidden';
+    el('lbClose').focus();
+  }
+
   function openViewer(it, from) {
     lastFocus = from || null;
     var body = el('lbBody');
+    body.className = 'lb-body';
     body.innerHTML = '';
+    el('lbLink').hidden = true;
     var m;
     if (it.type === 'video') {
       m = document.createElement('video');
@@ -460,18 +702,102 @@ img { max-width: 100%; }
       m.src = it.full; m.alt = 'Surprise from ' + dateLong(it);
     }
     body.appendChild(m);
-    el('lbDate').textContent = dateLong(it);
-    el('lbTitle').textContent = it.title || '';
-    el('lbMsg').textContent = it.msg || '';
-    el('lb').hidden = false;
-    document.body.style.overflow = 'hidden';
-    el('lbClose').focus();
+    showLightbox(dateLong(it), it.title, it.msg);
     if (it.type === 'video') { var pr = m.play(); if (pr && pr.catch) pr.catch(function () {}); }
   }
+
+  function stopMini() {
+    el('miniFrame').innerHTML = '';
+    el('mini').hidden = true;
+    document.body.classList.remove('has-mini');
+  }
+  function showMini(s) {
+    el('miniName').textContent = s.name;
+    el('mini').hidden = false;
+    document.body.classList.add('has-mini');
+  }
+  // onBlocked: called when the browser refuses to start the song without a tap.
+  function startMini(s, onBlocked) {
+    var id = ytId(s);
+    function useYouTube() {
+      if (!id) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&loop=1&playlist=' + encodeURIComponent(id) + '&rel=0&playsinline=1';
+      f.title = s.name;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      el('miniFrame').innerHTML = '';
+      el('miniFrame').appendChild(f);
+      showMini(s);
+    }
+    if (!id && !s.audio) { if (onBlocked) onBlocked(); return; }
+    el('miniFrame').innerHTML = '';
+    if (s.audio) {
+      var a = document.createElement('audio');
+      a.controls = true; a.loop = true; a.preload = 'auto';
+      a.setAttribute('playsinline', '');
+      a.src = s.audio;
+      a.addEventListener('error', function () { if (id && !onBlocked) useYouTube(); else if (onBlocked) onBlocked(); });
+      el('miniFrame').appendChild(a);
+      var pr = a.play();
+      if (pr && pr.then) {
+        pr.then(function () { showMini(s); }, function (err) {
+          if (onBlocked) { el('miniFrame').innerHTML = ''; onBlocked(); }
+          else { showMini(s); }
+        });
+      } else { showMini(s); }
+    } else if (onBlocked) {
+      onBlocked();
+    } else {
+      useYouTube();
+    }
+  }
+  el('miniClose').addEventListener('click', stopMini);
+
+  function openSong(s, from) {
+    stopMini();
+    lastFocus = from || null;
+    var body = el('lbBody');
+    body.innerHTML = '';
+    body.className = 'lb-body wide';
+    var id = ytId(s);
+    if (s.audio) {
+      var au = document.createElement('audio');
+      au.controls = true; au.autoplay = true; au.setAttribute('playsinline', ''); au.src = s.audio;
+      au.style.width = '100%';
+      au.addEventListener('error', function () {
+        if (!id) return;
+        body.innerHTML = '';
+        var f2 = document.createElement('iframe');
+        f2.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+        f2.title = s.name; f2.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        body.appendChild(f2);
+      });
+      body.appendChild(au);
+    } else if (id) {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1';
+      f.title = s.name;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      body.appendChild(f);
+    } else {
+      var ph = document.createElement('div');
+      ph.className = 'song-ph';
+      ph.innerHTML = NOTE + '<p>Tap the button below to play this song on YouTube.</p>';
+      body.appendChild(ph);
+    }
+    var link = el('lbLink');
+    link.href = ytWatch(s);
+    link.textContent = id ? 'Open on YouTube' : 'Play on YouTube';
+    link.hidden = false;
+    showLightbox(dateLong(s), s.name + ' · ' + s.film, s.msg);
+  }
+
   function closeViewer() {
     var v = el('lbBody').querySelector('video');
     if (v) v.pause();
     el('lbBody').innerHTML = '';
+    el('lbLink').hidden = true;
     el('lb').hidden = true;
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -480,16 +806,42 @@ img { max-width: 100%; }
   el('lb').addEventListener('click', function (e) { if (e.target === el('lb') || e.target === el('lbBody')) closeViewer(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el('lb').hidden) closeViewer(); });
 
+  /* ---------- welcome screen: one tap, then today's song plays by itself ---------- */
+  var gateChecked = false;
+  function maybeGate(now) {
+    if (gateChecked) return;
+    gateChecked = true;
+    var unlocked = SONGS.filter(function (s) { return unlockAt(s) <= now; });
+    if (!unlocked.length) return;
+    var s = unlocked[unlocked.length - 1];
+    if (!ytId(s) && !s.audio) return;
+    function showGate() {
+      el('gateHeart').innerHTML = HEART;
+      el('gateSong').textContent = s.name;
+      el('gate').hidden = false;
+      var btn = el('gateBtn');
+      btn.onclick = function () { el('gate').hidden = true; startMini(s); };
+      btn.focus();
+    }
+    // Try to start the song straight away. If the browser blocks it, ask for one tap.
+    startMini(s, showGate);
+  }
+
   /* ---------- celebration ---------- */
   function celebrate() {
     el('countdown').hidden = true;
     el('celebration').hidden = false;
+    maybeGate(Infinity);
     if (celebrated) return;
     celebrated = true;
     var last = ITEMS[ITEMS.length - 1];
     el('hero').appendChild(bigCard(last, 'For you'));
+    var lastSong = SONGS[SONGS.length - 1];
+    el('songHero').appendChild(songCard(lastSong, 'Your birthday song'));
     var all = el('tilesAll');
     ITEMS.forEach(function (it) { all.appendChild(tile(it, Infinity)); });
+    var allSongs = el('songListAll');
+    SONGS.forEach(function (s) { allSongs.appendChild(songRow(s, Infinity)); });
     buildHearts();
     confetti();
   }
@@ -532,6 +884,8 @@ img { max-width: 100%; }
       for (var i = 0; i < n; i++) box.appendChild(document.createElement('span'));
     }
     renderSurprises(nowMsVal);
+    renderSongs(nowMsVal);
+    maybeGate(nowMsVal);
   }
 
   function confetti() {
@@ -575,7 +929,7 @@ img { max-width: 100%; }
     requestAnimationFrame(frame);
   }
 
-  window.addEventListener('hashchange', function () { readHash(); renderedKey = -1; tick(); });
+  window.addEventListener('hashchange', function () { readHash(); renderedKey = -1; songKey = -1; tick(); });
   readHash();
   tick();
   setInterval(tick, 1000);
