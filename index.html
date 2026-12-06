@@ -251,6 +251,64 @@ button.tile { cursor: pointer; }
 .mini audio { display: block; width: 100%; height: 2.75rem; }
 body.has-mini { padding-bottom: 9rem; }
 
+
+/* Extras: story, letters, jar, quiz, scratch card, voice */
+.extras { margin-top: 3rem; }
+.extras .surprises { margin-top: 2.5rem; }
+.hint { margin: -0.75rem 0 1.5rem; color: var(--muted); font-size: 0.875rem; }
+.cake { cursor: pointer; }
+.cake.out .flame { display: none; }
+.tl { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--line); }
+.tl li { position: relative; padding: 0 0 1.25rem 1rem; }
+.tl li::before { content: ""; position: absolute; left: -1.5rem; top: 0.35rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--accent); }
+.tl b { display: block; color: var(--accent); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.tl span { display: block; font-family: var(--display); font-size: 1.125rem; line-height: 1.35; }
+.tl img { display: block; width: 100%; max-width: 16rem; margin-top: 0.5rem; border-radius: 0.25rem; }
+.envs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.env {
+  display: flex; align-items: center; gap: 0.625rem; padding: 0.75rem; text-align: left; cursor: pointer;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 0.25rem;
+}
+.env svg { flex: none; width: 2rem; height: 1.5rem; display: block; }
+.env span { font-size: 0.875rem; line-height: 1.25; font-weight: 600; }
+.jarbtn { display: block; width: 100%; padding: 0.5rem; background: none; border: 0; text-align: center; cursor: pointer; }
+.jarbtn svg { display: block; width: 9rem; height: auto; margin: 0 auto; }
+.jarbtn span { display: block; margin-top: 0.5rem; color: var(--accent); font-weight: 600; }
+.reasons { margin: 0; padding-left: 1.25rem; max-width: 26rem; text-align: left; color: var(--overlay-fg); line-height: 1.5; }
+.reasons li { margin-bottom: 0.375rem; }
+.quiz { padding: 1.125rem; background: var(--paper); border: 1px solid var(--line); border-radius: 0.5rem; }
+.quiz .q { margin: 0 0 0.75rem; font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.25; }
+.quiz .opts { display: grid; gap: 0.5rem; }
+.quiz .opts button { padding: 0.75rem 1rem; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 0.25rem; cursor: pointer; }
+.quiz .opts button.good { border-color: var(--accent); background: var(--blush); color: #3a1220; font-weight: 600; }
+.quiz .opts button.bad { opacity: 0.5; }
+.quiz .fb { margin: 0.75rem 0 0; min-height: 1.5rem; color: var(--accent); font-weight: 600; }
+.scratch { position: relative; width: 100%; max-width: 20rem; aspect-ratio: 16 / 9; border-radius: 0.5rem; overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
+.scratch .under { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; font-family: var(--display); font-size: 1.25rem; line-height: 1.3; color: var(--accent); }
+.scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.voice { margin: 0 0 2rem; padding: 1.125rem; background: var(--paper); border: 1px solid var(--line); border-radius: 0.5rem; }
+.voice p { margin: 0 0 0.75rem; color: var(--muted); }
+.voice audio { display: block; width: 100%; }
+.songcard .mem { display: block; margin-top: 0.75rem; padding-left: 0.75rem; border-left: 2px solid var(--accent); font-style: italic; color: var(--muted); }
+
+
+/* Puzzle, hearts game, secret code */
+.pz { position: relative; width: 100%; max-width: 20rem; aspect-ratio: 1; background: var(--line); border: 1px solid var(--line); border-radius: 0.25rem; overflow: hidden; touch-action: manipulation; }
+.pz button { position: absolute; width: 33.3333%; height: 33.3333%; padding: 0; border: 1px solid var(--bg); background-color: var(--paper); background-repeat: no-repeat; background-size: 300% 300%; cursor: pointer; transition: left 0.15s, top 0.15s; }
+.pz button.blank { visibility: hidden; }
+.pzbar { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap; }
+.pzbar span { color: var(--muted); font-size: 0.9375rem; }
+.btn { padding: 0.625rem 1.25rem; border: 0; border-radius: 2rem; background: var(--accent); color: var(--bg); font-weight: 600; cursor: pointer; }
+.win { margin: 0.75rem 0 0; font-family: var(--display); font-style: italic; font-size: 1.125rem; color: var(--accent); }
+.arena { position: relative; width: 100%; max-width: 24rem; height: 20rem; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 0.5rem; touch-action: manipulation; }
+.arena .hud { position: absolute; left: 0.75rem; top: 0.5rem; z-index: 2; font-weight: 600; color: var(--accent); }
+.arena .mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.75rem; text-align: center; padding: 1rem; z-index: 3; background: var(--paper); font-family: var(--display); font-size: 1.125rem; line-height: 1.35; }
+.arena .fall { position: absolute; top: 0; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; will-change: transform; }
+.arena .fall svg { width: 100%; height: 100%; display: block; }
+.code { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.code input { flex: 1; min-width: 10rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--paper); color: var(--fg); font: inherit; }
+.secret { margin: 1rem 0 0; padding: 1.125rem; background: var(--paper); border: 1px solid var(--accent); border-radius: 0.5rem; font-family: var(--display); font-size: 1.25rem; line-height: 1.45; }
+
 /* Celebration */
 .balloons { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 0 0.5rem; overflow: visible; }
 .balloon { animation: bob 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
@@ -358,7 +416,7 @@ img { max-width: 100%; }
       <g class="balloon"><line x1="334" y1="76" x2="338" y2="148" stroke="var(--muted)" stroke-width="1.5"/><ellipse cx="334" cy="48" rx="22" ry="28" fill="var(--gold)" opacity="0.85"/><ellipse cx="327" cy="39" rx="5" ry="8" fill="#fff" opacity="0.4"/></g>
     </svg>
 
-    <svg class="cake" viewBox="0 0 220 200" aria-hidden="true">
+    <svg class="cake" id="cake" viewBox="0 0 220 200" role="button" aria-label="Blow out the candles">
       <ellipse cx="110" cy="186" rx="104" ry="10" fill="var(--line)"/>
       <rect x="22" y="118" width="176" height="64" rx="10" fill="var(--accent)"/>
       <path d="M22 130 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 q10 10 10 0 v-12 h-176 z" fill="var(--paper)"/>
@@ -373,12 +431,18 @@ img { max-width: 100%; }
       <circle cx="70" cy="152" r="4" fill="var(--paper)"/><circle cx="110" cy="158" r="4" fill="var(--paper)"/><circle cx="150" cy="152" r="4" fill="var(--paper)"/>
     </svg>
 
+    <p class="hint" id="cakeHint">Tap the cake to blow out the candles.</p>
     <p class="eyebrow">14 December</p>
     <h2 class="big-title">Happy Birthday, Akshu<em>my sweet heart.</em></h2>
     <p class="lead">Today belongs to you, Akshu, my love, and so does every smile on my face. I love you.</p>
 
     <div id="hero"></div>
     <div id="songHero"></div>
+    <div class="voice" id="voiceBox" hidden>
+      <h2 class="section-title">A message in my voice</h2>
+      <p>Press play, Akshu nana. This one is just for you.</p>
+      <audio id="voiceAudio" controls preload="metadata" src="media/voice.mp3"></audio>
+    </div>
 
     <ul class="wishes">
       <li><small>My wish for your days</small>May this year bring you more laughter than you can count and more peace than you ask for.</li>
@@ -395,6 +459,60 @@ img { max-width: 100%; }
     <p class="sub">Tap any one to play it again.</p>
     <ul class="songlist" id="songListAll"></ul>
   </section>
+
+  <div class="extras" id="extras">
+    <section class="surprises" id="storySec" hidden>
+      <h2 class="section-title">Our story</h2>
+      <p class="sub">The moments that brought us here.</p>
+      <ul class="tl" id="storyList"></ul>
+    </section>
+    <section class="surprises" id="scratchSec" hidden>
+      <h2 class="section-title">Scratch me</h2>
+      <p class="sub">One more sleep. Use your finger to scratch the card.</p>
+      <div class="scratch" id="scratchBox"><div class="under" id="scratchText"></div><canvas id="scratchCv"></canvas></div>
+    </section>
+    <section class="surprises">
+      <h2 class="section-title">Open when&hellip;</h2>
+      <p class="sub">Little letters for every mood. Open one whenever you need it.</p>
+      <div class="envs" id="envs"></div>
+    </section>
+    <section class="surprises">
+      <h2 class="section-title">Why I love you</h2>
+      <p class="sub" id="jarSub"></p>
+      <button class="jarbtn" id="jarBtn" type="button" aria-label="Read the reasons in the jar"></button>
+    </section>
+
+    <section class="surprises" id="codeSec" hidden>
+      <h2 class="section-title">One last secret</h2>
+      <p class="sub" id="codeHint"></p>
+      <form class="code" id="codeForm" autocomplete="off">
+        <input id="codeInput" type="text" aria-label="Secret word" placeholder="Type the secret word">
+        <button class="btn" type="submit">Open</button>
+      </form>
+      <p class="fb win" id="codeFb"></p>
+      <div id="codeMsg"></div>
+    </section>
+    <section class="surprises">
+      <h2 class="section-title">Put us back together</h2>
+      <p class="sub">Slide the pieces to finish the picture.</p>
+      <div class="pz" id="pz"></div>
+      <div class="pzbar"><button class="btn" type="button" id="pzShuffle">Shuffle</button><span id="pzMoves"></span></div>
+      <p class="win" id="pzWin"></p>
+    </section>
+    <section class="surprises">
+      <h2 class="section-title">Catch my heart</h2>
+      <p class="sub" id="gameSub"></p>
+      <div class="arena" id="arena" aria-label="Heart catching game">
+        <div class="hud" id="hud"></div>
+        <div class="mid" id="gameMid"></div>
+      </div>
+    </section>
+    <section class="surprises">
+      <h2 class="section-title">How well do you know us?</h2>
+      <p class="sub">Three questions, Akshu nana.</p>
+      <div class="quiz" id="quiz"></div>
+    </section>
+  </div>
 </main>
 
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Surprise" hidden>
@@ -454,6 +572,7 @@ img { max-width: 100%; }
   // "audio" is your own mp3 in the media folder (song-1.mp3 for 6 Dec ... song-9.mp3 for 14 Dec). It is used first;
   // if the file is missing, the YouTube video is used instead.
   // While both are missing, the song opens on YouTube search instead.
+  // Optional: add  mem: 'one line about where you were when you heard it'  to any song to show it under the song.
   var SONGS = [
     { date: '2026-12-06', name: 'Challa Gaali Thakuthunna', film: 'Yevade Subramanyam', yt: '6LgQ0kK_AWA', audio: 'media/song-1.mp3',
       q: 'Challa Gaali Thakuthunna Video Song Yevade Subramanyam Nani Malvika Vijay Deverakonda',
@@ -626,6 +745,7 @@ img { max-width: 100%; }
     b.appendChild(f);
     var m = document.createElement('span'); m.className = 'msg'; m.textContent = s.msg;
     b.appendChild(m);
+    if (s.mem) { var me = document.createElement('span'); me.className = 'mem'; me.textContent = s.mem; b.appendChild(me); }
     var g = document.createElement('span'); g.className = 'go';
     g.innerHTML = PLAY + '<span>Play this song</span>';
     b.appendChild(g);
@@ -832,6 +952,9 @@ img { max-width: 100%; }
     el('countdown').hidden = true;
     el('celebration').hidden = false;
     maybeGate(Infinity);
+    renderJar(Infinity);
+    el('scratchSec').hidden = true;
+    codeVisibility();
     if (celebrated) return;
     celebrated = true;
     var last = ITEMS[ITEMS.length - 1];
@@ -885,6 +1008,9 @@ img { max-width: 100%; }
     }
     renderSurprises(nowMsVal);
     renderSongs(nowMsVal);
+    renderJar(nowMsVal);
+    scratchVisibility(nowMsVal);
+    codeVisibility();
     maybeGate(nowMsVal);
   }
 
@@ -929,8 +1055,332 @@ img { max-width: 100%; }
     requestAnimationFrame(frame);
   }
 
+
+  /* ---------- extras ---------- */
+  // Our story: add your own moments here, for example
+  // { date: '12 March 2025', text: 'The day we first met.', img: 'media/story1.jpg' }
+  // The "Our story" section stays hidden while this list is empty.
+  var STORY = [];
+
+  var LETTERS = [
+    { k: 'Open when you miss me', msg: "Close your eyes, Akshu nana. I am right there with you, holding your hand. Distance is only a number, and my heart is always yours." },
+    { k: 'Open when you feel sad', msg: "Whatever made you sad today will pass, Akshu nana. You are stronger than you know, and I am so proud of you. Take a deep breath and remember that I am always with you." },
+    { k: "Open when you can't sleep", msg: "Think of something happy, Akshu nana, like the two of us laughing together. Sleep well, my love. I will meet you in your dreams." },
+    { k: 'Open when you doubt yourself', msg: "You are beautiful in every way, Akshu nana, inside and out. Never doubt it, not for a second." },
+    { k: 'Open when you are angry with me', msg: "I am sorry for whatever I did, Akshu nana. Come here, let me fix it with a hug. I love you even on our bad days." },
+    { k: 'Open when you are happy', msg: "Then I am happy too, Akshu nana. Keep smiling, my love, because your smile is my favourite thing in the world." }
+  ];
+
+  // One reason drops into the jar every day from 6 December.
+  var REASONS = [
+    { date: '2026-12-06', t: "Your smile fixes my worst day." },
+    { date: '2026-12-07', t: "You make every ordinary moment feel special." },
+    { date: '2026-12-08', t: "You believe in me, even when I don't." },
+    { date: '2026-12-09', t: "Your laugh is my favourite sound." },
+    { date: '2026-12-10', t: "You care about the people you love so deeply." },
+    { date: '2026-12-11', t: "With you, I can be completely myself." },
+    { date: '2026-12-12', t: "You make me want to be a better person." },
+    { date: '2026-12-13', t: "You are my peace and my happiness." },
+    { date: '2026-12-14', t: "Because you are you, Akshu nana, and I love every bit of it." }
+  ];
+
+  var QUIZ = [
+    { q: "Which film is the song 'Hoyna Hoyna' from?", opts: ['Gang Leader', 'Taxiwaala', 'Shivam'], a: 0 },
+    { q: 'What do I call you in every message?', opts: ['Madam', 'Akshu nana', 'Chinna'], a: 1 },
+    { q: 'Which song plays on your birthday?', opts: ['Pilla O Pilla', 'Guruvaram', 'Athiloka Sundari'], a: 2 }
+  ];
+
+  var SCRATCH_TEXT = "Tomorrow the whole day is yours, Akshu nana. Get ready, there is a big surprise waiting for you. I love you.";
+  var ENV = '<svg viewBox="0 0 48 36" aria-hidden="true"><rect x="2" y="4" width="44" height="28" rx="3" fill="var(--blush)" stroke="var(--accent)" stroke-width="1.5"/><path d="M3 6l21 15L45 6" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>';
+
+  function openText(date, title, msg, node) {
+    lastFocus = document.activeElement;
+    var body = el('lbBody');
+    body.className = 'lb-body';
+    body.innerHTML = '';
+    if (node) body.appendChild(node);
+    el('lbLink').hidden = true;
+    showLightbox(date, title, msg);
+  }
+
+  function renderStory() {
+    if (!STORY.length) return;
+    var ul = el('storyList');
+    STORY.forEach(function (s) {
+      var li = document.createElement('li');
+      var b = document.createElement('b'); b.textContent = s.date;
+      var t = document.createElement('span'); t.textContent = s.text;
+      li.appendChild(b); li.appendChild(t);
+      if (s.img) { var im = new Image(); im.src = s.img; im.alt = ''; im.loading = 'lazy'; li.appendChild(im); }
+      ul.appendChild(li);
+    });
+    el('storySec').hidden = false;
+  }
+
+  function renderLetters() {
+    var box = el('envs');
+    LETTERS.forEach(function (L) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'env';
+      b.innerHTML = ENV;
+      var sp = document.createElement('span'); sp.textContent = L.k;
+      b.appendChild(sp);
+      b.addEventListener('click', function () { openText('A letter for you', L.k, L.msg, null); });
+      box.appendChild(b);
+    });
+  }
+
+  var jarKey = -1;
+  function renderJar(now) {
+    var open = REASONS.filter(function (r) { return unlockAt(r) <= now; });
+    var n = open.length;
+    if (n === jarKey) return;
+    jarKey = n;
+    var cols = ['var(--gold)', 'var(--accent)', 'var(--blush)'];
+    var slips = '';
+    for (var i = 0; i < n; i++) {
+      var cx = 60 + ((i * 37) % 40 - 20), cy = 132 - i * 11, rot = (i * 53) % 40 - 20;
+      slips += '<rect x="' + (cx - 17) + '" y="' + (cy - 5) + '" width="34" height="10" rx="2" fill="' + cols[i % 3] + '" transform="rotate(' + rot + ' ' + cx + ' ' + cy + ')"/>';
+    }
+    el('jarBtn').innerHTML =
+      '<svg viewBox="0 0 120 160" aria-hidden="true"><path d="M30 24h60v10c10 6 14 14 14 26v76c0 8-6 14-14 14H30c-8 0-14-6-14-14V60c0-12 4-20 14-26z" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.5"/>' +
+      slips + '<rect x="26" y="12" width="68" height="12" rx="4" fill="var(--accent)"/></svg><span>' +
+      (n ? 'Tap to read ' + n + (n === 1 ? ' reason' : ' reasons') : 'The first reason drops in on 6 December') + '</span>';
+    el('jarSub').textContent = n ? 'A new reason drops into the jar every day.' : 'Every day, one more reason.';
+  }
+  el('jarBtn').addEventListener('click', function () {
+    var now = nowMs();
+    if (location.hash === '#birthday') now = Infinity;
+    var open = REASONS.filter(function (r) { return unlockAt(r) <= now; });
+    if (!open.length) return;
+    var ol = document.createElement('ol'); ol.className = 'reasons';
+    open.forEach(function (r) { var li = document.createElement('li'); li.textContent = r.t; ol.appendChild(li); });
+    openText('My reasons', 'Why I love you, Akshu nana', '', ol);
+  });
+
+  function renderQuiz() {
+    var box = el('quiz'), i = 0;
+    function show() {
+      box.innerHTML = '';
+      if (i >= QUIZ.length) {
+        var d = document.createElement('p'); d.className = 'q';
+        d.textContent = 'You know us so well, Akshu nana. You win a big hug and a kiss from me.';
+        box.appendChild(d);
+        var again = document.createElement('button'); again.type = 'button'; again.className = 'env'; again.textContent = 'Play again';
+        again.addEventListener('click', function () { i = 0; show(); });
+        box.appendChild(again);
+        return;
+      }
+      var Q = QUIZ[i];
+      var q = document.createElement('p'); q.className = 'q'; q.textContent = Q.q; box.appendChild(q);
+      var opts = document.createElement('div'); opts.className = 'opts'; box.appendChild(opts);
+      var fb = document.createElement('p'); fb.className = 'fb'; box.appendChild(fb);
+      Q.opts.forEach(function (o, k) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = o;
+        b.addEventListener('click', function () {
+          if (k === Q.a) {
+            b.className = 'good'; fb.textContent = 'Yes, my love!';
+            setTimeout(function () { i++; show(); }, 900);
+          } else {
+            b.className = 'bad'; fb.textContent = 'Not quite, try again.';
+          }
+        });
+        opts.appendChild(b);
+      });
+    }
+    show();
+  }
+
+  // Scratch card: shown only on 13 December.
+  var scratchReady = false;
+  function setupScratch() {
+    if (scratchReady) return;
+    scratchReady = true;
+    el('scratchText').textContent = SCRATCH_TEXT;
+    var cv = el('scratchCv'), ctx = cv.getContext('2d'), down = false;
+    var r = cv.getBoundingClientRect(), ratio = window.devicePixelRatio || 1;
+    cv.width = Math.max(1, r.width) * ratio; cv.height = Math.max(1, r.height) * ratio;
+    ctx.scale(ratio, ratio);
+    ctx.fillStyle = '#c9b6bd'; ctx.fillRect(0, 0, r.width, r.height);
+    ctx.fillStyle = '#86505f'; ctx.font = '600 16px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Scratch here', r.width / 2, r.height / 2 + 5);
+    function pt(e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+    function dig(e) {
+      if (!down) return;
+      var p = pt(e);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath(); ctx.arc(p[0], p[1], 20, 0, 6.3); ctx.fill();
+    }
+    cv.addEventListener('pointerdown', function (e) { down = true; cv.setPointerCapture(e.pointerId); dig(e); });
+    cv.addEventListener('pointermove', dig);
+    cv.addEventListener('pointerup', function () { down = false; });
+    cv.addEventListener('pointercancel', function () { down = false; });
+  }
+  function scratchVisibility(now) {
+    var start = new Date('2026-12-13T00:00:00+05:30').getTime();
+    var show = now >= start && now < start + DAY;
+    el('scratchSec').hidden = !show;
+    if (show) setupScratch();
+  }
+
+  // Candles: tap the cake on the birthday screen.
+  el('cake').addEventListener('click', function () {
+    var c = el('cake');
+    if (c.classList.contains('out')) return;
+    c.classList.add('out');
+    el('cakeHint').textContent = 'Make a wish, Akshu nana. I hope every one of them comes true.';
+    confetti();
+  });
+
+  // Voice note on the birthday screen: shown only if media/voice.mp3 exists.
+  function setupVoice() {
+    var a = el('voiceAudio');
+    a.addEventListener('loadedmetadata', function () { el('voiceBox').hidden = false; });
+    a.addEventListener('error', function () { el('voiceBox').hidden = true; });
+    a.addEventListener('play', stopMini);
+    if (a.readyState >= 1) el('voiceBox').hidden = false;
+  }
+
+  /* ---------- puzzle, hearts game, secret code ---------- */
+  var PUZZLE_IMG = 'media/p1.jpg';          // the photo she puts back together
+  var PUZZLE_SHUFFLE = 60;
+  var GAME_GOAL = 14, GAME_SECONDS = 30;    // catch 14 hearts in 30 seconds
+  var SECRET_WORD = 'akshu';                // the word she types on 14 December (any capitals are fine)
+  var SECRET_HINT = "Type the name I call you, Akshu nana. The first word is enough.";
+  var SECRET_MSG = "Akshu nana, I never said this out loud, so I am writing it here. Meeting you is the best thing that ever happened to me. Whatever comes next, I want to walk through it holding your hand. I love you, today and always.";
+
+  // Puzzle: 3 x 3 sliding tiles. tiles[i] is the piece shown at position i. Piece 8 is the empty space.
+  var tiles = [], pzMoves = 0, pzDone = false;
+  function pzNeighbours(p) {
+    var r = Math.floor(p / 3), c = p % 3, n = [];
+    if (r > 0) n.push(p - 3); if (r < 2) n.push(p + 3); if (c > 0) n.push(p - 1); if (c < 2) n.push(p + 1);
+    return n;
+  }
+  function pzShuffle() {
+    tiles = [0, 1, 2, 3, 4, 5, 6, 7, 8]; pzMoves = 0; pzDone = false;
+    var blank = 8, prev = -1;
+    for (var i = 0; i < PUZZLE_SHUFFLE; i++) {
+      var opts = pzNeighbours(blank).filter(function (x) { return x !== prev; });
+      var to = opts[Math.floor(Math.random() * opts.length)];
+      tiles[blank] = tiles[to]; tiles[to] = 8; prev = blank; blank = to;
+    }
+    el('pzWin').textContent = '';
+    pzDraw();
+  }
+  function pzDraw() {
+    var box = el('pz');
+    box.innerHTML = '';
+    tiles.forEach(function (piece, pos) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.style.left = ((pos % 3) * 33.3333) + '%';
+      b.style.top = (Math.floor(pos / 3) * 33.3333) + '%';
+      if (piece === 8) { b.className = 'blank'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+      else {
+        b.style.backgroundImage = 'url("' + PUZZLE_IMG + '")';
+        b.style.backgroundPosition = ((piece % 3) * 50) + '% ' + (Math.floor(piece / 3) * 50) + '%';
+        b.setAttribute('aria-label', 'Puzzle piece ' + (piece + 1));
+        b.addEventListener('click', function () { pzMove(pos); });
+      }
+      box.appendChild(b);
+    });
+    el('pzMoves').textContent = pzMoves ? pzMoves + (pzMoves === 1 ? ' move' : ' moves') : '';
+  }
+  function pzMove(pos) {
+    if (pzDone) return;
+    var blank = tiles.indexOf(8);
+    if (pzNeighbours(blank).indexOf(pos) < 0) return;
+    tiles[blank] = tiles[pos]; tiles[pos] = 8; pzMoves++;
+    pzDraw();
+    if (tiles.every(function (t, i) { return t === i; })) {
+      pzDone = true;
+      el('pzWin').textContent = 'You did it, Akshu nana! You put us back together, just like you do for my heart every day.';
+    }
+  }
+
+  // Catch my heart
+  var game = { on: false, score: 0, left: 0, timers: [], hearts: [] };
+  function gameStop() {
+    game.on = false;
+    game.timers.forEach(clearInterval); game.timers = [];
+    game.hearts.forEach(function (x) { if (x.node.parentNode) x.node.parentNode.removeChild(x.node); });
+    game.hearts = [];
+  }
+  function gameIntro(msg, btn) {
+    var mid = el('gameMid');
+    mid.hidden = false; mid.innerHTML = '';
+    var p = document.createElement('div'); p.textContent = msg; mid.appendChild(p);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = btn;
+    b.addEventListener('click', gameStart); mid.appendChild(b);
+    el('hud').textContent = '';
+  }
+  function gameStart() {
+    gameStop();
+    el('gameMid').hidden = true;
+    game.on = true; game.score = 0; game.left = GAME_SECONDS;
+    var arena = el('arena');
+    function hud() { el('hud').textContent = '♥ ' + game.score + ' / ' + GAME_GOAL + '   ·   ' + game.left + 's'; }
+    hud();
+    game.timers.push(setInterval(function () {
+      var w = arena.clientWidth - 44;
+      var node = document.createElement('button');
+      node.type = 'button'; node.className = 'fall'; node.setAttribute('aria-label', 'Catch the heart');
+      node.innerHTML = HEART; node.style.left = Math.random() * w + 'px';
+      var obj = { node: node, y: -44, v: 1.6 + Math.random() * 1.6 };
+      node.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        if (!game.on || !node.parentNode) return;
+        node.parentNode.removeChild(node);
+        game.hearts = game.hearts.filter(function (x) { return x !== obj; });
+        game.score++; hud();
+        if (game.score >= GAME_GOAL) gameEnd(true);
+      });
+      arena.appendChild(node); game.hearts.push(obj);
+    }, 550));
+    game.timers.push(setInterval(function () {
+      var H = arena.clientHeight;
+      game.hearts = game.hearts.filter(function (x) {
+        x.y += x.v; x.node.style.transform = 'translateY(' + x.y + 'px)';
+        if (x.y > H) { if (x.node.parentNode) x.node.parentNode.removeChild(x.node); return false; }
+        return true;
+      });
+    }, 16));
+    game.timers.push(setInterval(function () {
+      game.left--; hud();
+      if (game.left <= 0) gameEnd(false);
+    }, 1000));
+  }
+  function gameEnd(won) {
+    gameStop();
+    gameIntro(won ? 'You caught my heart, Akshu nana. It was always yours.' : 'So close! Try again, Akshu nana.', won ? 'Play again' : 'Try again');
+  }
+  function setupGame() {
+    el('gameSub').textContent = 'Tap ' + GAME_GOAL + ' hearts in ' + GAME_SECONDS + ' seconds to win my heart.';
+    gameIntro('Ready, Akshu nana?', 'Start');
+  }
+
+  // Secret code word: shown only on the birthday screen.
+  function setupCode() {
+    el('codeHint').textContent = SECRET_HINT;
+    el('codeForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = el('codeInput').value.trim().toLowerCase();
+      var first = v.split(/\s+/)[0];
+      if (v === SECRET_WORD.toLowerCase() || first === SECRET_WORD.toLowerCase()) {
+        el('codeFb').textContent = 'Yes, my love.';
+        var d = el('codeMsg'); d.innerHTML = '';
+        var m = document.createElement('p'); m.className = 'secret'; m.textContent = SECRET_MSG; d.appendChild(m);
+        confetti();
+      } else {
+        el('codeFb').textContent = 'Not that one. Try again, Akshu nana.';
+      }
+    });
+  }
+  function codeVisibility() { el('codeSec').hidden = el('celebration').hidden; }
+
   window.addEventListener('hashchange', function () { readHash(); renderedKey = -1; songKey = -1; tick(); });
   readHash();
+  renderStory(); renderLetters(); renderQuiz(); setupVoice(); pzShuffle(); setupGame(); setupCode();
   tick();
   setInterval(tick, 1000);
 })();
