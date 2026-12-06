@@ -313,6 +313,25 @@ body.has-mini { padding-bottom: 9rem; }
 .code input { flex: 1; min-width: 10rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--paper); color: var(--fg); font: inherit; }
 .secret { margin: 1rem 0 0; padding: 1.125rem; background: var(--paper); border: 1px solid var(--accent); border-radius: 0.5rem; font-family: var(--display); font-size: 1.25rem; line-height: 1.45; }
 
+
+/* Daily games */
+.memgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; max-width: 22rem; }
+.mc { position: relative; aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--blush); color: var(--accent); cursor: pointer; overflow: hidden; }
+.mc svg { width: 40%; height: 40%; display: block; margin: auto; }
+.mc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.mc.on img, .mc.done img { display: block; }
+.mc.on svg, .mc.done svg { display: none; }
+.mc.done { border-color: var(--accent); }
+.wheelwrap { position: relative; width: 100%; max-width: 17.5rem; margin: 0.5rem 0 0; }
+.wheelwrap canvas { display: block; width: 100%; height: auto; border-radius: 50%; border: 4px solid var(--accent); transition: transform 4.2s cubic-bezier(0.15, 0.65, 0.1, 1); }
+.wheelwrap .pointer { position: absolute; left: 50%; top: -0.625rem; z-index: 2; width: 0; height: 0; margin-left: -0.75rem; border-left: 0.75rem solid transparent; border-right: 0.75rem solid transparent; border-top: 1.25rem solid var(--fg); }
+.gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; max-width: 24rem; }
+.gift { padding: 0.75rem 0.25rem; background: var(--paper); border: 1px solid var(--line); border-radius: 0.25rem; cursor: pointer; text-align: center; color: var(--accent); font-size: 0.8125rem; font-weight: 600; }
+.gift svg { display: block; width: 3rem; height: 3rem; margin: 0 auto 0.375rem; }
+.gift:disabled { opacity: 0.45; cursor: default; }
+.gift.open { opacity: 1; border-color: var(--accent); background: var(--blush); color: #3a1220; }
+.bq { display: block; width: 100%; max-width: 15rem; height: auto; }
+
 /* Celebration */
 .balloons { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 0 0.5rem; overflow: visible; }
 .balloon { animation: bob 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
@@ -453,6 +472,12 @@ img { max-width: 100%; }
       <li><small>My wish for your dreams</small>May every dream you keep quiet find its way to you, one at a time.</li>
       <li><small>My wish for your heart</small>May you always know how deeply you are loved, today and on every day after.</li>
     </ul>
+    <ul class="wishes">
+      <li><small>My promise</small>I will always listen to you, even when you are quiet.</li>
+      <li><small>My promise</small>I will hold your hand on the hard days and on the happy ones.</li>
+      <li><small>My promise</small>I will make you laugh on the days you feel like crying.</li>
+      <li><small>My promise</small>I will always choose us, Akshu nana.</li>
+    </ul>
     <p class="sign">Forever yours, your boyfriend</p>
 
     <h2 class="section-title">Every surprise, together</h2>
@@ -465,6 +490,11 @@ img { max-width: 100%; }
   </section>
 
   <div class="extras" id="extras">
+    <section class="surprises" id="featSec">
+      <h2 class="section-title">A new game every day</h2>
+      <p class="sub">One different surprise to play opens each morning, all the way to your birthday.</p>
+      <ul class="songlist" id="featList"></ul>
+    </section>
     <section class="surprises" id="storySec" hidden>
       <h2 class="section-title">Our story</h2>
       <p class="sub">The moments that brought us here.</p>
@@ -475,17 +505,11 @@ img { max-width: 100%; }
       <p class="sub">One more sleep. Use your finger to scratch the card.</p>
       <div class="scratch" id="scratchBox"><div class="under" id="scratchText"></div><canvas id="scratchCv"></canvas></div>
     </section>
-    <section class="surprises">
+    <section class="surprises" id="envSec" hidden>
       <h2 class="section-title">Open when&hellip;</h2>
       <p class="sub">Little letters for every mood. Open one whenever you need it.</p>
       <div class="envs" id="envs"></div>
     </section>
-    <section class="surprises">
-      <h2 class="section-title">Why I love you</h2>
-      <p class="sub" id="jarSub"></p>
-      <button class="jarbtn" id="jarBtn" type="button" aria-label="Read the reasons in the jar"></button>
-    </section>
-
     <section class="surprises" id="codeSec" hidden>
       <h2 class="section-title">One last secret</h2>
       <p class="sub" id="codeHint"></p>
@@ -496,14 +520,14 @@ img { max-width: 100%; }
       <p class="fb win" id="codeFb"></p>
       <div id="codeMsg"></div>
     </section>
-    <section class="surprises">
+    <section class="surprises" id="pzSec" hidden>
       <h2 class="section-title">Put us back together</h2>
       <p class="sub">Slide the pieces to finish the picture.</p>
       <div class="pz" id="pz"></div>
       <div class="pzbar"><button class="btn" type="button" id="pzShuffle">Shuffle</button><span id="pzMoves"></span></div>
       <p class="win" id="pzWin"></p>
     </section>
-    <section class="surprises">
+    <section class="surprises" id="gameSec" hidden>
       <h2 class="section-title">Catch my heart</h2>
       <p class="sub" id="gameSub"></p>
       <div class="arena" id="arena" aria-label="Heart catching game">
@@ -511,10 +535,32 @@ img { max-width: 100%; }
         <div class="mid" id="gameMid"></div>
       </div>
     </section>
-    <section class="surprises">
-      <h2 class="section-title">How well do you know us?</h2>
-      <p class="sub">Three questions, Akshu nana.</p>
-      <div class="quiz" id="quiz"></div>
+    <section class="surprises" id="memSec" hidden>
+      <h2 class="section-title">Match the memories</h2>
+      <p class="sub">Find the matching pairs, Akshu nana.</p>
+      <div class="memgrid" id="memGrid"></div>
+      <div class="pzbar"><button class="btn" type="button" id="memReset">Shuffle</button><span id="memMoves"></span></div>
+      <p class="win" id="memWin"></p>
+    </section>
+    <section class="surprises" id="wheelSec" hidden>
+      <h2 class="section-title">Spin for a promise</h2>
+      <p class="sub">Spin the wheel and I will keep whatever it lands on.</p>
+      <div class="wheelwrap"><div class="pointer" aria-hidden="true"></div><canvas id="wheel" width="560" height="560" aria-label="Wheel of promises"></canvas></div>
+      <div class="pzbar"><button class="btn" type="button" id="spinBtn">Spin</button></div>
+      <p class="win" id="wheelWin"></p>
+    </section>
+    <section class="surprises" id="giftSec" hidden>
+      <h2 class="section-title">Pick a gift</h2>
+      <p class="sub" id="giftSub">Three gifts, but you can open only one. Choose with your heart.</p>
+      <div class="gifts" id="gifts"></div>
+      <p class="win" id="giftWin"></p>
+    </section>
+    <section class="surprises" id="bqSec" hidden>
+      <h2 class="section-title">A bouquet for you</h2>
+      <p class="sub">Tap to add a flower, one for each of the 14 days of December.</p>
+      <svg class="bq" id="bq" viewBox="0 0 240 260" aria-hidden="true"></svg>
+      <div class="pzbar"><button class="btn" type="button" id="bqBtn">Add a flower</button><span id="bqCount"></span></div>
+      <p class="win" id="bqWin"></p>
     </section>
   </div>
 </main>
@@ -957,7 +1003,7 @@ img { max-width: 100%; }
     el('countdown').hidden = true;
     el('celebration').hidden = false;
     maybeGate(Infinity);
-    renderJar(Infinity);
+    gateFeatures(Infinity, true);
     el('scratchSec').hidden = true;
     codeVisibility();
     if (celebrated) return;
@@ -1013,7 +1059,7 @@ img { max-width: 100%; }
     }
     renderSurprises(nowMsVal);
     renderSongs(nowMsVal);
-    renderJar(nowMsVal);
+    gateFeatures(nowMsVal, false);
     scratchVisibility(nowMsVal);
     codeVisibility();
     maybeGate(nowMsVal);
@@ -1076,25 +1122,6 @@ img { max-width: 100%; }
     { k: 'Open when you are happy', msg: "Then I am happy too, Akshu nana. Keep smiling, my love, because your smile is my favourite thing in the world." }
   ];
 
-  // One reason drops into the jar every day from 6 December.
-  var REASONS = [
-    { date: '2026-12-06', t: "Your smile fixes my worst day." },
-    { date: '2026-12-07', t: "You make every ordinary moment feel special." },
-    { date: '2026-12-08', t: "You believe in me, even when I don't." },
-    { date: '2026-12-09', t: "Your laugh is my favourite sound." },
-    { date: '2026-12-10', t: "You care about the people you love so deeply." },
-    { date: '2026-12-11', t: "With you, I can be completely myself." },
-    { date: '2026-12-12', t: "You make me want to be a better person." },
-    { date: '2026-12-13', t: "You are my peace and my happiness." },
-    { date: '2026-12-14', t: "Because you are you, Akshu nana, and I love every bit of it." }
-  ];
-
-  var QUIZ = [
-    { q: "Which film is the song 'Hoyna Hoyna' from?", opts: ['Gang Leader', 'Taxiwaala', 'Shivam'], a: 0 },
-    { q: 'What do I call you in every message?', opts: ['Madam', 'Akshu nana', 'Chinna'], a: 1 },
-    { q: 'Which song plays on your birthday?', opts: ['Pilla O Pilla', 'Guruvaram', 'Athiloka Sundari'], a: 2 }
-  ];
-
   var SCRATCH_TEXT = "Tomorrow the whole day is yours, Akshu nana. Get ready, there is a big surprise waiting for you. I love you.";
   var ENV = '<svg viewBox="0 0 48 36" aria-hidden="true"><rect x="2" y="4" width="44" height="28" rx="3" fill="var(--blush)" stroke="var(--accent)" stroke-width="1.5"/><path d="M3 6l21 15L45 6" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>';
 
@@ -1136,78 +1163,6 @@ img { max-width: 100%; }
     });
   }
 
-  var jarKey = -1;
-  function renderJar(now) {
-    var open = REASONS.filter(function (r) { return unlockAt(r) <= now; });
-    var n = open.length;
-    if (n === jarKey) return;
-    jarKey = n;
-    var cols = ['var(--gold)', 'var(--accent)', 'var(--blush)'];
-    var slips = '';
-    for (var i = 0; i < n; i++) {
-      var cx = 60 + ((i * 37) % 40 - 20), cy = 132 - i * 11, rot = (i * 53) % 40 - 20;
-      slips += '<rect x="' + (cx - 17) + '" y="' + (cy - 5) + '" width="34" height="10" rx="2" fill="' + cols[i % 3] + '" transform="rotate(' + rot + ' ' + cx + ' ' + cy + ')"/>';
-    }
-    el('jarBtn').innerHTML =
-      '<svg viewBox="0 0 120 160" aria-hidden="true"><path d="M30 24h60v10c10 6 14 14 14 26v76c0 8-6 14-14 14H30c-8 0-14-6-14-14V60c0-12 4-20 14-26z" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.5"/>' +
-      slips + '<rect x="26" y="12" width="68" height="12" rx="4" fill="var(--accent)"/></svg><span>' +
-      (n ? 'Tap to read ' + n + (n === 1 ? ' reason' : ' reasons') : 'The first reason drops in on 6 December') + '</span>';
-    el('jarSub').textContent = n ? 'A new reason drops into the jar every day.' : 'Every day, one more reason.';
-  }
-  el('jarBtn').addEventListener('click', function () {
-    var now = nowMs();
-    if (location.hash === '#birthday') now = Infinity;
-    var open = REASONS.filter(function (r) { return unlockAt(r) <= now; });
-    if (!open.length) return;
-    var ol = document.createElement('ol'); ol.className = 'reasons';
-    open.forEach(function (r) { var li = document.createElement('li'); li.textContent = r.t; ol.appendChild(li); });
-    var wrap = document.createElement('div');
-    wrap.appendChild(ol);
-    if (open.length < REASONS.length) {
-      var more = document.createElement('p'); more.className = 'reasons-more';
-      more.textContent = 'A new reason drops into the jar every day, Akshu nana. Come back tomorrow for the next one.';
-      wrap.appendChild(more);
-    }
-    openText('My reasons', 'Why I love you, Akshu nana', open.length + ' of ' + REASONS.length + ' reasons so far', wrap);
-  });
-
-  function renderQuiz() {
-    var box = el('quiz'), i = 0;
-    function show() {
-      box.innerHTML = '';
-      if (i >= QUIZ.length) {
-        var d = document.createElement('p'); d.className = 'q';
-        d.textContent = 'You know us so well, Akshu nana. You win a big hug and a kiss from me.';
-        box.appendChild(d);
-        var again = document.createElement('button'); again.type = 'button'; again.className = 'env'; again.textContent = 'Play again';
-        again.addEventListener('click', function () { i = 0; show(); });
-        box.appendChild(again);
-        return;
-      }
-      var Q = QUIZ[i];
-      var q = document.createElement('p'); q.className = 'q'; q.textContent = Q.q; box.appendChild(q);
-      var opts = document.createElement('div'); opts.className = 'opts'; box.appendChild(opts);
-      var fb = document.createElement('p'); fb.className = 'fb'; box.appendChild(fb);
-      Q.opts.forEach(function (o, k) {
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = o;
-        b.addEventListener('click', function () {
-          if (k === Q.a) {
-            b.className = 'good'; fb.textContent = 'Yes, my love!';
-            setTimeout(function () { i++; show(); }, 900);
-          } else {
-            b.className = 'bad';
-            var all = opts.querySelectorAll('button');
-            all.forEach(function (x, j) { x.disabled = true; if (j === Q.a) x.className = 'good'; });
-            fb.textContent = 'Not quite. The answer is "' + Q.opts[Q.a] + '", Akshu nana.';
-            setTimeout(function () { i++; show(); }, 2200);
-          }
-        });
-        opts.appendChild(b);
-      });
-    }
-    show();
-  }
-
   // Scratch card: shown only on 13 December.
   var scratchReady = false;
   function setupScratch() {
@@ -1235,7 +1190,7 @@ img { max-width: 100%; }
   }
   function scratchVisibility(now) {
     var start = new Date('2026-12-13T00:00:00+05:30').getTime();
-    var show = now >= start && now < start + DAY;
+    var show = now >= start;
     el('scratchSec').hidden = !show;
     if (show) setupScratch();
   }
@@ -1393,11 +1348,178 @@ img { max-width: 100%; }
       }
     });
   }
-  function codeVisibility() { el('codeSec').hidden = el('celebration').hidden; }
+  function codeVisibility() { el('codeSec').hidden = el('celebration').hidden; el('bqSec').hidden = el('celebration').hidden; }
+
+  /* ---------- one different game each day ---------- */
+  // Day 1 to 7 (7 to 13 December), then the birthday. Each one opens at midnight India time.
+  var FEATURES = [
+    { date: '2026-12-07', id: 'envSec',   name: 'Open-when letters' },
+    { date: '2026-12-08', id: 'pzSec',    name: 'Put us back together' },
+    { date: '2026-12-09', id: 'gameSec',  name: 'Catch my heart' },
+    { date: '2026-12-10', id: 'memSec',   name: 'Match the memories' },
+    { date: '2026-12-11', id: 'wheelSec', name: 'Spin for a promise' },
+    { date: '2026-12-12', id: 'giftSec',  name: 'Pick a gift' },
+    { date: '2026-12-13', id: 'scratchSec', name: 'Scratch card' },
+    { date: '2026-12-14', id: 'bqSec',    name: 'Birthday bouquet, candles and a secret' }
+  ];
+  var featKey = '';
+  function renderFeat(now) {
+    var key = FEATURES.map(function (f) { return unlockAt(f) <= now ? 1 : 0; }).join('');
+    if (key === featKey) return;
+    featKey = key;
+    var ul = el('featList'); ul.innerHTML = '';
+    FEATURES.forEach(function (f) {
+      var locked = unlockAt(f) > now;
+      var li = document.createElement('li');
+      var b = document.createElement(locked ? 'div' : 'button');
+      if (!locked) b.type = 'button';
+      b.className = 'songrow' + (locked ? ' locked' : '');
+      var d = document.createElement('span'); d.className = 'd'; d.textContent = dateLabel(f);
+      var t = document.createElement('span'); t.className = 't';
+      var nm = document.createElement('b'); nm.textContent = locked ? 'Opens on ' + dateLong(f) : f.name;
+      var sm = document.createElement('span'); sm.textContent = locked ? 'A surprise to play' : 'Tap to go there';
+      t.appendChild(nm); t.appendChild(sm);
+      var i = document.createElement('span'); i.className = 'i'; i.innerHTML = locked ? LOCK : HEART;
+      b.appendChild(d); b.appendChild(t); b.appendChild(i);
+      if (!locked) b.addEventListener('click', function () {
+        var s = el(f.id); if (s && !s.hidden) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else if (f.id === 'bqSec' || f.id === 'scratchSec') window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function gateFeatures(now, celeb) {
+    FEATURES.forEach(function (f) {
+      if (f.id === 'scratchSec' || f.id === 'bqSec') return;
+      el(f.id).hidden = unlockAt(f) > now;
+    });
+    renderFeat(now);
+  }
+
+  // Match the memories (10 December)
+  var MEM_IMGS = ['media/p1-t.jpg', 'media/p2-t.jpg', 'media/p3-t.jpg', 'media/p4-t.jpg', 'media/p5-t.jpg', 'media/p6-t.jpg'];
+  var mem = { first: null, lock: false, moves: 0, done: 0 };
+  function memShuffle() {
+    var deck = MEM_IMGS.concat(MEM_IMGS);
+    for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+    mem = { first: null, lock: false, moves: 0, done: 0 };
+    el('memWin').textContent = ''; el('memMoves').textContent = '';
+    var g = el('memGrid'); g.innerHTML = '';
+    deck.forEach(function (src) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mc'; b.setAttribute('aria-label', 'Memory card');
+      b.innerHTML = HEART;
+      var im = new Image(); im.src = src; im.alt = ''; b.appendChild(im);
+      b.dataset.src = src;
+      b.addEventListener('click', function () { memFlip(b); });
+      g.appendChild(b);
+    });
+  }
+  function memFlip(b) {
+    if (mem.lock || b.classList.contains('on') || b.classList.contains('done')) return;
+    b.classList.add('on');
+    if (!mem.first) { mem.first = b; return; }
+    var a = mem.first; mem.first = null; mem.moves++;
+    el('memMoves').textContent = mem.moves + (mem.moves === 1 ? ' move' : ' moves');
+    if (a.dataset.src === b.dataset.src) {
+      a.className = 'mc done'; b.className = 'mc done'; mem.done++;
+      if (mem.done === MEM_IMGS.length) el('memWin').textContent = 'You found every memory, Akshu nana. I would live them all again with you.';
+    } else {
+      mem.lock = true;
+      setTimeout(function () { a.classList.remove('on'); b.classList.remove('on'); mem.lock = false; }, 800);
+    }
+  }
+
+  // Spin for a promise (11 December)
+  var WHEEL = [
+    { s: 'A big hug', full: 'a long, warm hug whenever you ask for it' },
+    { s: 'Movie date', full: 'a movie date, and you pick the film' },
+    { s: 'Sweet treat', full: 'your favourite dessert, on me' },
+    { s: 'Surprise gift', full: 'a surprise gift, just because' },
+    { s: 'Long walk', full: 'a long walk where we talk about everything' },
+    { s: 'Love letter', full: 'a handwritten love letter, only for you' }
+  ];
+  var wheelAngle = 0, spinning = false;
+  function drawWheel() {
+    var cv = el('wheel'), c = cv.getContext('2d'), n = WHEEL.length, R = cv.width / 2;
+    var cols = ['#c2185b', '#f7c6d4', '#d99a00'];
+    c.clearRect(0, 0, cv.width, cv.height);
+    for (var i = 0; i < n; i++) {
+      var a0 = -Math.PI / 2 + i * 2 * Math.PI / n, a1 = a0 + 2 * Math.PI / n;
+      c.beginPath(); c.moveTo(R, R); c.arc(R, R, R, a0, a1); c.closePath();
+      c.fillStyle = cols[i % 3]; c.fill();
+      c.save(); c.translate(R, R); c.rotate((a0 + a1) / 2);
+      c.fillStyle = i % 3 === 1 ? '#3a1220' : '#ffffff';
+      c.font = '600 34px sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle';
+      c.fillText(WHEEL[i].s, R - 28, 0); c.restore();
+    }
+    c.beginPath(); c.arc(R, R, 26, 0, 7); c.fillStyle = '#ffffff'; c.fill();
+  }
+  function spin() {
+    if (spinning) return;
+    spinning = true; el('wheelWin').textContent = '';
+    var cv = el('wheel');
+    var pick = Math.floor(Math.random() * WHEEL.length);
+    var seg = 360 / WHEEL.length;
+    // rotate so the middle of segment "pick" ends up under the pointer at the top
+    var target = 360 - (pick * seg + seg / 2);
+    wheelAngle = (Math.floor(wheelAngle / 360) + 6) * 360 + target;
+    cv.style.transform = 'rotate(' + wheelAngle + 'deg)';
+    setTimeout(function () {
+      spinning = false;
+      el('wheelWin').textContent = 'It landed on ' + WHEEL[pick].full + ', Akshu nana. That is my promise to you.';
+    }, 4400);
+  }
+
+  // Pick a gift (12 December)
+  var GIFTS = [
+    'A dinner date, at any place you choose.',
+    'One whole day where your wish is my command.',
+    'A hug and a kiss, redeemable any time you want.'
+  ];
+  var BOX = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="20" width="36" height="22" rx="2" fill="var(--blush)" stroke="var(--accent)" stroke-width="2"/><rect x="4" y="14" width="40" height="8" rx="2" fill="var(--accent)"/><path d="M24 14v28" stroke="var(--gold)" stroke-width="4"/><path d="M24 14c-8-10-14-2-8 0zM24 14c8-10 14-2 8 0z" fill="none" stroke="var(--gold)" stroke-width="3"/></svg>';
+  function renderGifts() {
+    var g = el('gifts'); g.innerHTML = ''; el('giftWin').textContent = '';
+    GIFTS.forEach(function (txt, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'gift';
+      b.innerHTML = BOX + '<span>Gift ' + (i + 1) + '</span>';
+      b.addEventListener('click', function () {
+        g.querySelectorAll('.gift').forEach(function (x) { x.disabled = true; });
+        b.classList.add('open'); b.disabled = false;
+        el('giftWin').textContent = 'Your gift, Akshu nana: ' + txt;
+      });
+      g.appendChild(b);
+    });
+  }
+
+  // Birthday bouquet (14 December)
+  var bqN = 0, BQ_MAX = 14;
+  function bqAdd() {
+    if (bqN >= BQ_MAX) return;
+    var svg = el('bq'), cols = ['#c2185b', '#d99a00', '#f7a8c0', '#ff7aa8'];
+    var ang = (-52 + bqN * (104 / (BQ_MAX - 1))) * Math.PI / 180;
+    var len = 110 + (bqN % 3) * 8;
+    var x = 120 + Math.sin(ang) * len, y = 190 - Math.cos(ang) * len;
+    var col = cols[bqN % cols.length], p = '';
+    for (var k = 0; k < 5; k++) {
+      var a = k * 72 * Math.PI / 180;
+      p += '<circle cx="' + (x + Math.cos(a) * 9).toFixed(1) + '" cy="' + (y + Math.sin(a) * 9).toFixed(1) + '" r="8" fill="' + col + '"/>';
+    }
+    svg.insertAdjacentHTML('afterbegin', '<line x1="120" y1="190" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#3f8f5a" stroke-width="3" stroke-linecap="round"/>');
+    svg.insertAdjacentHTML('beforeend', p + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="#fff3c4"/>');
+    bqN++;
+    el('bqCount').textContent = bqN + ' / ' + BQ_MAX;
+    if (bqN === BQ_MAX) { el('bqWin').textContent = 'Fourteen flowers for the fourteenth, Akshu nana. Happy birthday, my love.'; confetti(); }
+  }
+  function bqSetup() {
+    el('bq').innerHTML = '<path d="M84 190h72l-8 56c-1 6-6 10-12 10h-32c-6 0-11-4-12-10z" fill="var(--accent)"/><rect x="80" y="184" width="80" height="10" rx="4" fill="var(--blush)"/>';
+    el('bqCount').textContent = '0 / ' + BQ_MAX;
+    el('bqBtn').addEventListener('click', bqAdd);
+  }
 
   window.addEventListener('hashchange', function () { readHash(); renderedKey = -1; songKey = -1; tick(); });
   readHash();
-  renderStory(); renderLetters(); renderQuiz(); setupVoice(); pzShuffle(); setupGame(); setupCode();
+  renderStory(); renderLetters(); setupVoice(); pzShuffle(); setupGame(); setupCode(); memShuffle(); el('memReset').addEventListener('click', memShuffle); drawWheel(); el('spinBtn').addEventListener('click', spin); renderGifts(); bqSetup();
   tick();
   setInterval(tick, 1000);
 })();
