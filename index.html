@@ -215,6 +215,10 @@ button.tile { cursor: pointer; }
   display: inline-block; margin-top: 0.875rem; padding: 0.625rem 1.25rem; border-radius: 2rem;
   background: var(--blush); color: var(--overlay); font-weight: 600; text-decoration: none;
 }
+.lightbox.textmode .lb-date { order: 0; }
+.lightbox.textmode .lb-note { order: 1; }
+.lightbox.textmode .lb-body { order: 2; margin-top: 0.5rem; }
+.reasons-more { margin: 0.75rem 0 0; color: var(--blush); font-style: italic; text-align: center; max-width: 26rem; }
 .lb-close {
   position: fixed; top: calc(env(safe-area-inset-top, 0px) + 0.75rem); right: max(0.75rem, env(safe-area-inset-right, 0px));
   width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%;
@@ -918,6 +922,7 @@ img { max-width: 100%; }
     if (v) v.pause();
     el('lbBody').innerHTML = '';
     el('lbLink').hidden = true;
+    el('lb').classList.remove('textmode');
     el('lb').hidden = true;
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1101,6 +1106,7 @@ img { max-width: 100%; }
     if (node) body.appendChild(node);
     el('lbLink').hidden = true;
     showLightbox(date, title, msg);
+    el('lb').classList.add('textmode');
   }
 
   function renderStory() {
@@ -1155,7 +1161,14 @@ img { max-width: 100%; }
     if (!open.length) return;
     var ol = document.createElement('ol'); ol.className = 'reasons';
     open.forEach(function (r) { var li = document.createElement('li'); li.textContent = r.t; ol.appendChild(li); });
-    openText('My reasons', 'Why I love you, Akshu nana', '', ol);
+    var wrap = document.createElement('div');
+    wrap.appendChild(ol);
+    if (open.length < REASONS.length) {
+      var more = document.createElement('p'); more.className = 'reasons-more';
+      more.textContent = 'A new reason drops into the jar every day, Akshu nana. Come back tomorrow for the next one.';
+      wrap.appendChild(more);
+    }
+    openText('My reasons', 'Why I love you, Akshu nana', open.length + ' of ' + REASONS.length + ' reasons so far', wrap);
   });
 
   function renderQuiz() {
@@ -1182,7 +1195,11 @@ img { max-width: 100%; }
             b.className = 'good'; fb.textContent = 'Yes, my love!';
             setTimeout(function () { i++; show(); }, 900);
           } else {
-            b.className = 'bad'; fb.textContent = 'Not quite, try again.';
+            b.className = 'bad';
+            var all = opts.querySelectorAll('button');
+            all.forEach(function (x, j) { x.disabled = true; if (j === Q.a) x.className = 'good'; });
+            fb.textContent = 'Not quite. The answer is "' + Q.opts[Q.a] + '", Akshu nana.';
+            setTimeout(function () { i++; show(); }, 2200);
           }
         });
         opts.appendChild(b);
